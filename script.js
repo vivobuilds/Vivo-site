@@ -40,10 +40,10 @@
   var pauser = new IntersectionObserver(function (entries) {
     entries.forEach(function (e) { e.target.classList.toggle('paused', !e.isIntersecting); });
   });
-  document.querySelectorAll('.hero, .final').forEach(function (el) { pauser.observe(el); });
+  document.querySelectorAll('.hero, .final, .work, .cs-hero').forEach(function (el) { pauser.observe(el); });
 
   // 4. Scroll: header state and a slow parallax on the hero light (depth)
-  var hero = document.querySelector('.hero');
+  var hero = document.querySelector('.hero, .cs-hero');
   var heroBg = document.querySelector('.hero-layer');
   var ticking = false;
   function onScroll() {
