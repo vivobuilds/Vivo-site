@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Vivo Builds | Websites and Graphics for Local Service Businesses</title>
-  <meta name="claude:search" content="Agency homepage for Vivo Builds, a studio that designs websites and graphics for landscapers, HVAC contractors and home builders. Black page with a ribbed-glass hero in magenta, crimson and lilac that fades into black, a phone showing client work, a client case study card, step cards, two concept site cards, and a call to action with the gradient behind it. Similar to a modern SaaS landing page.">
+  <meta name="claude:search" content="Agency homepage for Vivo Builds, a studio that designs websites and graphics for landscapers, HVAC contractors and home builders. Black page with a ribbed-glass hero in magenta, crimson and lilac that fades into black, a client case study card, step cards, two concept site cards, and a call to action with the gradient behind it. Similar to a modern SaaS landing page.">
   <meta name="description" content="Vivo Builds makes websites and graphics for landscapers, HVAC pros and home builders. Try us free for 30 days.">
   <meta name="theme-color" content="#050505">
 
@@ -49,23 +49,31 @@
   </header>
 
   <main id="main">
-    <!-- HERO: the gradient B image, fading into the black page -->
+    <!-- HERO: minimal centred splash. data-bg picks the background (preview switcher below, remove before merge) -->
     <section class="hero" id="top">
-      <div class="frame">
-        <div class="reeds" aria-hidden="true"></div>
-
+      <div class="frame" data-bg="dusk">
+        <div class="bg" aria-hidden="true">
+          <div class="lake"></div>
+          <svg class="ridges" viewBox="0 0 1440 320" preserveAspectRatio="none">
+            <path fill="#2a0a18" d="M0 170 L120 140 L230 160 L360 110 L470 140 L560 120 L700 70 L820 120 L930 100 L1060 140 L1180 105 L1300 130 L1440 95 V320 H0Z"/>
+            <path fill="#170510" d="M0 220 L140 190 L260 215 L400 175 L540 205 L660 185 L780 215 L900 180 L1040 210 L1160 190 L1300 215 L1440 185 V320 H0Z"/>
+            <path fill="#0a0306" d="M0 265 L180 245 L340 262 L520 240 L700 258 L880 244 L1060 262 L1240 246 L1440 258 V320 H0Z"/>
+          </svg>
+        </div>
         <div class="hero-copy">
           <h1 class="rv">Websites that win you more jobs</h1>
-          <p class="sub rv">Sites that get customers to call you, and graphics for your ads, trucks and flyers. Built for local service businesses.</p>
           <div class="cta-row rv">
             <a class="btn arrow" href="https://calendly.com/builtbyvivo/30min" target="_blank" rel="noopener">Book a free call <span class="dot"><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
-            <p class="trial"><b>30 day free trial</b><span>No difference? You walk away.</span></p>
+            <a class="btn ghost" href="#work">See the work</a>
           </div>
+          <p class="trial rv">30 day free trial. No difference? You walk away.</p>
         </div>
-
-        <div class="hero-phone rv" aria-hidden="true">
-          <div class="handset"><img src="work/art-therapy-corp/img/home-mobile.webp" alt="" width="600" height="1200"></div>
-        </div>
+      </div>
+      <div class="bg-pick" role="group" aria-label="Background preview">
+        <button data-bg="dusk" aria-pressed="true">Okanagan dusk</button>
+        <button data-bg="gradient">Gradient</button>
+        <button data-bg="lake">Lake at sunset</button>
+        <button data-bg="horizon">Horizon glow</button>
       </div>
     </section>
 
