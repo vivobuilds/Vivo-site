@@ -5,7 +5,7 @@ body { background: #0B0B0B; }
 body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(50vw 50vw at 0% 70%, rgba(233,94,20,.14), transparent 70%), radial-gradient(45vw 45vw at 100% 20%, rgba(199,71,14,.12), transparent 70%); }
 
 /* hard edges instead of rounded cards */
-.btn, .btn.sm, .ic, .back, .bar-nav .links, .bar-nav .links a, .links .ind { border-radius: 4px !important; }
+.btn, .btn.sm, .ic, .back, .bar-nav .links, .bar-nav .links a, .links .ind { border-radius: 999px !important; }
 .probs li, .tile, .checks li, .fit > div, .faq details, .ph, .steps li, .art, .poster, .gallery img, .d-desk, .stats > *, .cs-shot img { border-radius: 2px !important; }
 .hero.cs .frame { border-radius: 0; }
 .btn.arrow { padding: 0 22px; min-height: 56px; }
