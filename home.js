@@ -33,10 +33,3 @@
 
 })();
 
-// preview-only background switcher: remove before merge
-document.querySelectorAll('.bg-pick button').forEach(function (b) {
-  b.addEventListener('click', function () {
-    document.querySelector('.hero .frame').dataset.bg = b.dataset.bg;
-    document.querySelectorAll('.bg-pick button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
-  });
-});
