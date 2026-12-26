@@ -1,7 +1,14 @@
-// Vivo Builds homepage: small enhancements only. The page reads fine without this file.
+// Vivo Builds: small enhancements only. The page reads fine without this file.
 (function () {
   var y = document.getElementById('year');
   if (y) y.textContent = new Date().getFullYear();
+
+  // Nav gets a dark backing once the page scrolls past the top
+  var top = document.querySelector('.top');
+  function onScroll() { top && top.classList.toggle('scrolled', scrollY > 40); }
+  onScroll();
+  addEventListener('scroll', onScroll, { passive: true });
+
   if (!document.documentElement.classList.contains('js') || !('IntersectionObserver' in window)) {
     document.documentElement.classList.remove('js');
     return;
@@ -23,17 +30,16 @@
     });
   }, { rootMargin: '0px 0px -8% 0px', threshold: 0.1 });
   items.forEach(function (el) { reveal.observe(el); });
-  document.querySelectorAll('.steps').forEach(function (el) { reveal.observe(el); });
 
   // Pause looping animations off screen
   var pauser = new IntersectionObserver(function (es) {
     es.forEach(function (e) { e.target.classList.toggle('paused', !e.isIntersecting); });
   });
-  document.querySelectorAll('.hero, .final, .marquee').forEach(function (el) { pauser.observe(el); });
+  document.querySelectorAll('.frame, .marquee').forEach(function (el) { pauser.observe(el); });
 
-  // Bento tiles: a soft coral light follows the pointer
+  // Cards: a soft light follows the pointer
   if (matchMedia('(hover: hover)').matches) {
-    document.querySelectorAll('.tile').forEach(function (t) {
+    document.querySelectorAll('.probs li, .tile, .checks li, .fit > div, .faq details, .next, .case, .steps li').forEach(function (t) {
       t.addEventListener('pointermove', function (e) {
         var r = t.getBoundingClientRect();
         t.style.setProperty('--mx', (e.clientX - r.left) + 'px');
