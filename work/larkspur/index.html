@@ -286,7 +286,7 @@ footer p{margin:6px 0 0;max-width:60ch}
 
 <section id="suites">
  <div class="wrap head">
-  <div class="rv"><h2>Suites and beach houses</h2><p>Every stay comes with air conditioning, ceiling fans, cable TV and free Wi-Fi. Suites have fully equipped kitchens, so a week here feels like your own place by the sea.</p></div>
+  <div class="rv"><h2>Rooms and suites</h2><p>Every stay comes with air conditioning, ceiling fans, cable TV and free Wi-Fi. Suites have fully equipped kitchens, so a week here feels like your own place by the sea.</p></div>
   <div class="arrows"><button id="rprev" aria-label="Previous suite">&#8592;</button><button id="rnext" aria-label="Next suite">&#8594;</button></div>
  </div>
  <div class="track" id="track" tabindex="0" aria-label="Suites"></div>
@@ -410,13 +410,19 @@ footer p{margin:6px 0 0;max-width:60ch}
 
 <script>
 {
-// Four photos supplied by Vivo Builds; rooms use the drawn art fallback.
+// Photos supplied by Vivo Builds for this concept.
 const IMG={
  hero:{src:'img/bay.jpg',cap:'The bay from the rocks below the house'},
  frontSign:{src:'img/house.jpg',cap:'Larkspur House'},
  lawn:{src:'img/terrace.jpg',cap:'The lawn and terrace above the sea'},
  beachChairs:{src:'img/beach.jpg',cap:'The beach and rock pools'},
- calm:{src:'img/bay.jpg',cap:'A calm morning on the bay'}
+ calm:{src:'img/bay.jpg',cap:'A calm morning on the bay'},
+ rGarden:{src:'img/room-garden.jpg',cap:'Garden room'},
+ rKing:{src:'img/room-king.jpg',cap:'Classic king room'},
+ rQuiet:{src:'img/room-quiet.jpg',cap:'Quiet room'},
+ rBlue:{src:'img/room-blue.jpg',cap:'Blue suite'},
+ lounge:{src:'img/lounge.jpg',cap:'The lounge'},
+ lobby:{src:'img/lobby.jpg',cap:'The lobby'}
 };
 const fill=(el,key)=>{
  const d=IMG[key];if(!d)return;
@@ -428,12 +434,10 @@ const fill=(el,key)=>{
 };
 
 const ROOMS=[
- {n:'Sea-view studio',img:'rStudio',tags:['1 queen','Sleeps 2','Kitchenette'],d:'A bright studio for two, with a view out over the water from select units.'},
- {n:'Two-queen studio',img:'rTwoQ',tags:['2 queens','Sleeps 4','Kitchen'],d:'One open room with two queen beds and a kitchen. Easy for a small family or two friends.'},
- {n:'One-bedroom suite',img:'rOneBed',tags:['1 queen','Sleeps 2','Full kitchen'],d:'A separate bedroom and living space, with sea views from select suites.'},
- {n:'One-bedroom, two queens',img:'rTwoQSuite',tags:['2 queens','Sleeps 4','Full kitchen'],d:'A queen in the bedroom, a second queen in the living room, and a full kitchen.'},
- {n:'Family suite',img:'rFamily',tags:['3 queens','Sleeps 6','Full kitchen'],d:'Room for the whole crew, with three queen beds, a dining table and a full kitchen.'},
- {n:'Two-bedroom Beach House',img:'rBeach',tags:['2 bedrooms','Sleeps 4 to 6','Wraparound deck on select'],d:'Your own house by the beach, with two bedrooms. One has a wraparound deck and a pull-out sofa.'}
+ {n:'Garden room',img:'rGarden',tags:['1 queen','Sleeps 2','Garden doors'],d:'A bright ground-floor room with tall windows that open onto the lawn.'},
+ {n:'Classic king',img:'rKing',tags:['1 king','Sleeps 2','Sitting area'],d:'A warm, quiet room with a king bed, reading lamps and a small table by the window.'},
+ {n:'Quiet room',img:'rQuiet',tags:['1 queen','Sleeps 2','Blackout curtains'],d:'Soft light, heavy curtains and nothing to wake you before you want to be up.'},
+ {n:'Blue suite',img:'rBlue',tags:['1 queen','Sleeps 2','Separate entry'],d:'A suite with its own hallway, deep blue panelling and brass reading lights.'}
 ];
 const ico={
  beach:'<path d="M3 20c3-1.5 6-1.5 9 0s6 1.5 9 0"/><path d="M12 17V5"/><path d="M5 9a7 7 0 0 1 14 0z"/>',
@@ -446,7 +450,7 @@ const ico={
  wash:'<rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="13" r="4.5"/><path d="M8 6.5h.01"/>'
 };
 const AMEN=[['beach','Private guest beach'],['tree','Shaded lawn and picnic area'],['grill','Barbecues for guests'],['kitchen','Full kitchens in suites'],['snow','Air conditioning'],['wifi','Free Wi-Fi and cable TV'],['wash','Guest laundry and housekeeping'],['car','Free parking for guests']];
-const GAL=[['frontSign','w2 h2'],['lawn',''],['beachChairs',''],['hero','w2']];
+const GAL=[['frontSign','w2 h2'],['lawn',''],['beachChairs',''],['lounge','w2'],['lobby','w2'],['hero','w2']];
 const AREA=[
  ['The old town','Cafes, a covered market and narrow streets, ten minutes on foot.'],
  ['Seafront promenade','A long flat walk along the water, good for mornings and sunsets.'],

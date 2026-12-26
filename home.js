@@ -31,20 +31,4 @@
   }, { rootMargin: '0px 0px -8% 0px', threshold: 0.1 });
   items.forEach(function (el) { reveal.observe(el); });
 
-  // Pause looping animations off screen
-  var pauser = new IntersectionObserver(function (es) {
-    es.forEach(function (e) { e.target.classList.toggle('paused', !e.isIntersecting); });
-  });
-  document.querySelectorAll('.frame, .marquee').forEach(function (el) { pauser.observe(el); });
-
-  // Cards: a soft light follows the pointer
-  if (matchMedia('(hover: hover)').matches) {
-    document.querySelectorAll('.probs li, .tile, .checks li, .fit > div, .faq details, .next, .case, .steps li').forEach(function (t) {
-      t.addEventListener('pointermove', function (e) {
-        var r = t.getBoundingClientRect();
-        t.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-        t.style.setProperty('--my', (e.clientY - r.top) + 'px');
-      });
-    });
-  }
 })();
