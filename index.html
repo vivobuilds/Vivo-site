@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Vivo Builds | Websites and Graphics for Local Service Businesses</title>
-  <meta name="claude:search" content="Agency homepage for Vivo Builds, a studio that designs websites and graphics for landscapers, HVAC contractors and home builders. Black page with a full-width ribbed orange and red gradient hero that fades into black at the top and bottom, coral buttons, a client case study card, step cards, two concept site cards, and a call to action with the gradient behind it. Similar to a modern SaaS landing page.">
+  <meta name="claude:search" content="Agency homepage for Vivo Builds, a studio that designs websites and graphics for landscapers, HVAC contractors and home builders. Art-directed black page in a job-site survey language: drifting topographic contour lines, a liquid orange lens, giant Figtree type mixed with serif italics, coral marking-paint strokes, mono sheet labels and bracket corners, an empty hatched lot for the next client, and a chalk-line process timeline.">
   <meta name="description" content="Vivo Builds makes websites and graphics for landscapers, HVAC pros and home builders. Try us free for 30 days.">
   <meta name="theme-color" content="#050505">
 
@@ -24,193 +24,206 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="home.css">
-  <link rel="stylesheet" href="motion.css">
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="site.css">
   <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("js")</script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
+  <div class="grid-bg" aria-hidden="true"></div>
 
   <header class="top">
-    <nav class="bar-nav" aria-label="Main">
+    <nav class="bar" aria-label="Main">
       <div class="links">
-        <a href="#services">Services</a>
-        <a href="#work">Work</a>
-        <a href="#process">Process</a>
-        <a href="#faq">FAQ</a>
+        <a href="#services"><i>01</i>Services</a>
+        <a href="#work"><i>02</i>Work</a>
+        <a href="#process"><i>03</i>Process</a>
+        <a href="#faq"><i>04</i>FAQ</a>
       </div>
       <a href="#top" class="brand" aria-label="Vivo Builds home"><img src="logo-light.svg" alt="Vivo Builds" width="128" height="30"></a>
       <div class="nav-r">
         <a class="ic" href="https://www.instagram.com/vivobuilds/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6"/></svg></a>
         <a class="ic" href="mailto:builtbyvivo@gmail.com" aria-label="Email builtbyvivo@gmail.com"><svg viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></a>
-        <a class="btn sm" href="https://calendly.com/builtbyvivo/30min" target="_blank" rel="noopener">Book a call</a>
+        <a class="btn sm" href="https://calendly.com/builtbyvivo/30min" target="_blank" rel="noopener"><span>Book a call</span></a>
       </div>
     </nav>
   </header>
 
   <main id="main">
-    <!-- HERO: minimal centred splash over the orange gradient image, faded to black at the top and bottom -->
+    <!-- HERO: contour lines drift like a survey map; the gradient lives in a liquid lens -->
     <section class="hero" id="top">
-      <div class="frame">
-        <div class="bg" aria-hidden="true"></div>
-        <div class="hero-copy">
-          <h1 class="rv">Websites that win you more jobs</h1>
-          <div class="cta-row rv">
-            <a class="btn arrow" href="https://calendly.com/builtbyvivo/30min" target="_blank" rel="noopener">Book a free call <span class="dot"><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
-            <a class="btn ghost" href="#work">See the work</a>
+      <canvas class="contours" aria-hidden="true"></canvas>
+      <div class="lens" aria-hidden="true"><div class="lens-in"><div class="liq a"></div><div class="liq b"></div></div></div>
+      <div class="hero-in">
+        <p class="label rv"><span>Sheet 01</span><span>Websites and graphics for local trades</span></p>
+        <h1 class="mega">
+          <span class="ln"><span class="lw">Websites</span></span>
+          <span class="ln"><span class="lw">that <em class="ser">win<svg class="paint " viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 15 C 60 7, 120 19, 180 11 S 270 9, 297 13"/></svg></em> you</span></span>
+          <span class="ln"><span class="lw">more jobs</span></span>
+        </h1>
+        <div class="hero-foot">
+          <div class="cta rv">
+            <a class="btn" href="https://calendly.com/builtbyvivo/30min" target="_blank" rel="noopener"><span>Book a free call</span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a class="btn line" href="#work"><span>See the work</span></a>
           </div>
-          <p class="trial rv">30 day free trial. No difference? You walk away.</p>
+          <p class="dim-note rv"><span class="tick"></span>30 day free trial. No difference? You walk away.</p>
         </div>
       </div>
+      <a class="scroll-cue" href="#problem" aria-label="Scroll down"><span></span></a>
     </section>
 
-    <!-- TRADES -->
-    <div class="marquee" aria-label="Who we work with">
-      <div class="track">
+    <!-- TRADES: outline type that fills with paint under the cursor -->
+    <div class="river" aria-label="Who we work with">
+      <div class="river-in">
         <span>Landscaping</span><span>Hardscape</span><span>HVAC</span><span>Heat pumps</span><span>Custom homes</span><span>Renovations</span><span>Local service pros</span>
       </div>
     </div>
 
-    <!-- PROBLEM -->
-    <section class="band">
-      <div class="wrap split">
-        <div class="sticky">
-          <h2 class="rv">Your work is great <span>Your website should show it</span></h2>
-          <p class="body rv">Most of the businesses we talk to are great at what they do. Their website just hasn't kept up.</p>
+    <!-- PROBLEM: four rows that flood with marking paint on hover -->
+    <section class="sec" id="problem">
+      <div class="wrap">
+        <p class="label rv"><span>02</span><span>The problem</span></p>
+        <div class="intro">
+          <h2 class="big rv">Your work is great. <span class="soft">Your website should <em class="ser">show it<svg class="paint " viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 15 C 60 7, 120 19, 180 11 S 270 9, 297 13"/></svg></em></span></h2>
+          <p class="lede rv">Most of the businesses we talk to are great at what they do. Their website just hasn't kept up.</p>
         </div>
-        <ul class="probs">
-          <li class="rv"><h3>It looks out of date</h3><p>People judge you in seconds. An old site sends them to the next company on the list.</p></li>
-          <li class="rv"><h3>It's hard to use on a phone</h3><p>Most of your customers find you on their phone. If they can't call you in one tap, they leave.</p></li>
-          <li class="rv"><h3>Your graphics feel homemade</h3><p>Ads and posts that look rushed make a pro business look small.</p></li>
-          <li class="rv"><h3>Changes take forever</h3><p>You're busy running jobs. You shouldn't wait weeks for simple updates.</p></li>
-        </ul>
+        <ol class="rows">
+          <li class="rv"><span class="n">01</span><h3>It looks out of date</h3><p>People judge you in seconds. An old site sends them to the next company on the list.</p></li>
+          <li class="rv"><span class="n">02</span><h3>It's hard to use on a phone</h3><p>Most of your customers find you on their phone. If they can't call you in one tap, they leave.</p></li>
+          <li class="rv"><span class="n">03</span><h3>Your graphics feel homemade</h3><p>Ads and posts that look rushed make a pro business look small.</p></li>
+          <li class="rv"><span class="n">04</span><h3>Changes take forever</h3><p>You're busy running jobs. You shouldn't wait weeks for simple updates.</p></li>
+        </ol>
       </div>
     </section>
 
-    <!-- SERVICES -->
-    <section class="band" id="services">
+    <!-- SERVICES: a sticky statement beside four bracketed plates -->
+    <section class="sec" id="services">
       <div class="wrap">
-        <div class="head-row">
-          <h2 class="rv">Websites and graphics <span>That's it</span></h2>
-          <p class="body rv">Two things, done properly, for businesses that live on phone calls.</p>
-        </div>
-        <div class="bento">
-          <article class="tile big rv">
-            <div class="tile-txt">
-              <h3>Website and UI design</h3>
-              <p>A site with one job: getting the people who land on it to call you or ask for a quote. Clear pages that show what you do and where you work.</p>
-            </div>
-            <div class="art art-form" aria-hidden="true">
-              <p class="f-h">Get a free quote</p>
-              <span class="f-in">Name</span>
-              <span class="f-in">Phone</span>
-              <span class="f-in tall">Tell us about the job</span>
-              <span class="f-btn">Send request</span>
-              <span class="cursor"></span>
-            </div>
-          </article>
-          <article class="tile rv">
-            <div class="art art-bars" aria-hidden="true"><i style="--h:34%"></i><i style="--h:52%"></i><i style="--h:70%"></i><i style="--h:96%"></i></div>
-            <h3>Fast on any phone</h3>
-            <p>Sharp on every screen, quick to load, and one tap to call, text or book you.</p>
-          </article>
-          <article class="tile rv">
-            <div class="art art-chat" aria-hidden="true">
-              <p class="msg you">Can we add the spring special to the homepage?</p>
-              <p class="msg me">Done. It's live.</p>
-            </div>
-            <h3>Changes without the wait</h3>
-            <p>You deal with one person. Small updates get done fast, not in weeks.</p>
-          </article>
-          <article class="tile big rv">
-            <div class="tile-txt">
-              <h3>Graphic design</h3>
-              <p>Ads, posts, flyers and print pieces that look like they came from a company people can trust. The same colours and logo on everything, from your site to your truck.</p>
-            </div>
-            <div class="art art-brand" aria-hidden="true">
-              <div class="truck"><span class="cab"></span><span class="box"><b>Ridgeline</b><small>Landscapes</small></span><span class="wh w1"></span><span class="wh w2"></span></div>
-              <div class="post"><b>Spring cleanups</b><small>Book now</small></div>
-              <div class="flyer"><b>Free quotes</b><i></i><i></i><i></i></div>
-            </div>
-          </article>
+        <p class="label rv"><span>03</span><span>Services</span></p>
+        <div class="svc">
+          <div class="svc-head">
+            <h2 class="big rv">Websites and graphics. <span class="soft"><em class="ser">That's it.</em></span></h2>
+            <p class="lede rv">Two things, done properly, for businesses that live on phone calls.</p>
+          </div>
+          <div class="plates">
+            <article class="plate wide rv">
+              <span class="pno">A.1</span>
+              <div class="p-txt"><h3>Website and UI design</h3><p>A site with one job: getting the people who land on it to call you or ask for a quote. Clear pages that show what you do and where you work.</p></div>
+              <div class="art art-form" aria-hidden="true">
+                <p class="f-h">Get a free quote</p>
+                <span class="f-in">Name</span>
+                <span class="f-in">Phone</span>
+                <span class="f-in tall">Tell us about the job</span>
+                <span class="f-btn">Send request</span>
+                <span class="cursor"></span>
+              </div>
+            </article>
+            <article class="plate rv">
+              <span class="pno">A.2</span>
+              <div class="art art-bars" aria-hidden="true"><i style="--h:34%"></i><i style="--h:52%"></i><i style="--h:70%"></i><i style="--h:96%"></i></div>
+              <h3>Fast on any phone</h3>
+              <p>Sharp on every screen, quick to load, and one tap to call, text or book you.</p>
+            </article>
+            <article class="plate rv">
+              <span class="pno">A.3</span>
+              <div class="art art-chat" aria-hidden="true">
+                <p class="msg you">Can we add the spring special to the homepage?</p>
+                <p class="msg me">Done. It's live.</p>
+              </div>
+              <h3>Changes without the wait</h3>
+              <p>You deal with one person. Small updates get done fast, not in weeks.</p>
+            </article>
+            <article class="plate wide rv">
+              <span class="pno">B.1</span>
+              <div class="p-txt"><h3>Graphic design</h3><p>Ads, posts, flyers and print pieces that look like they came from a company people can trust. The same colours and logo on everything, from your site to your truck.</p></div>
+              <div class="art art-brand" aria-hidden="true">
+                <div class="truck"><span class="cab"></span><span class="box"><b>Ridgeline</b><small>Landscapes</small></span><span class="wh w1"></span><span class="wh w2"></span></div>
+                <div class="post"><b>Spring cleanups</b><small>Book now</small></div>
+                <div class="flyer"><b>Free quotes</b><i></i><i></i><i></i></div>
+              </div>
+            </article>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- WORK -->
-    <section class="band" id="work">
+    <!-- WORK: one big plate, an empty lot for the next client, two concept plates -->
+    <section class="sec" id="work">
       <div class="wrap">
-        <div class="head-row">
-          <h2 class="rv">Recent work <span>Client and concept</span></h2>
-          <p class="body rv">A real client project, plus concept sites we built for made-up businesses to show what we can do.</p>
+        <p class="label rv"><span>04</span><span>Recent work</span></p>
+        <div class="intro">
+          <h2 class="big rv">Client <em class="ser">and</em> concept</h2>
+          <p class="lede rv">A real client project, plus concept sites we built for made-up businesses to show what we can do.</p>
         </div>
         <div class="work">
           <a class="case rv" href="work/art-therapy-corp/">
-            <div class="case-img" aria-hidden="true">
+            <div class="case-img br" aria-hidden="true">
               <img src="work/art-therapy-corp/img/home-mobile.webp" alt="" width="600" height="1200" loading="lazy">
             </div>
             <div class="case-txt">
+              <p class="meta"><span>Plate 01</span><span>Client</span><span>Website redesign</span></p>
+              <h3>Art Therapy Corp</h3>
               <p class="quote">A tattoo and piercing studio in Osoyoos, B.C. We rebuilt their site with a vintage poster look, and kept every booking link, price and page.</p>
-              <div class="case-foot">
-                <div><h3>Art Therapy Corp</h3><p class="tag">Website redesign</p></div>
-                <span class="pill-tag">Case study</span>
-              </div>
+              <span class="go">Read the case study <svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
             </div>
           </a>
-          <a class="next rv" href="https://calendly.com/builtbyvivo/30min" target="_blank" rel="noopener">
-            <p class="tag">Next up</p>
-            <h3>Your business here</h3>
-            <p>Book a free call, then try us free for 30 days. You see real designs before you pay a thing.</p>
-            <span class="dot"><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          <a class="lot rv" href="https://calendly.com/builtbyvivo/30min" target="_blank" rel="noopener">
+            <span class="lot-tag">Lot available</span>
+            <div class="lot-in">
+              <p class="meta"><span>Plate 02</span><span>Next up</span></p>
+              <h3>Your business here</h3>
+              <p>Book a free call, then try us free for 30 days. You see real designs before you pay a thing.</p>
+              <span class="go">Claim this spot <svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            </div>
           </a>
         </div>
         <div class="concepts">
           <a class="concept rv" href="work/larkspur/" target="_blank" rel="noopener">
             <div class="c-shot" aria-hidden="true">
-              <img class="desk" src="img/concepts/larkspur-d.webp" alt="" width="1440" height="900" loading="lazy">
+              <img class="desk br" src="img/concepts/larkspur-d.webp" alt="" width="1440" height="900" loading="lazy">
               <img class="mob" src="img/concepts/larkspur-m.webp" alt="" width="390" height="844" loading="lazy">
             </div>
-            <div class="c-txt">
-              <div><h3>Larkspur House</h3><p>A small hotel on the water. Big photos, swipeable rooms, and a booking form right on the page.</p></div>
-              <span class="pill-tag">Concept</span>
-            </div>
+            <p class="meta"><span>Plate 03</span><span>Concept</span></p>
+            <h3>Larkspur House</h3>
+            <p>A small hotel on the water. Big photos, swipeable rooms, and a booking form right on the page.</p>
           </a>
           <a class="concept rv" href="work/sovereign/" target="_blank" rel="noopener">
             <div class="c-shot" aria-hidden="true">
-              <img class="desk" src="img/concepts/sovereign-d.webp" alt="" width="1440" height="900" loading="lazy">
+              <img class="desk br" src="img/concepts/sovereign-d.webp" alt="" width="1440" height="900" loading="lazy">
               <img class="mob" src="img/concepts/sovereign-m.webp" alt="" width="390" height="844" loading="lazy">
             </div>
-            <div class="c-txt">
-              <div><h3>Sovereign Barber Co.</h3><p>A one-chair barbershop. Black marble and gold, live open or closed hours, and the phone number up top.</p></div>
-              <span class="pill-tag">Concept</span>
-            </div>
+            <p class="meta"><span>Plate 04</span><span>Concept</span></p>
+            <h3>Sovereign Barber Co.</h3>
+            <p>A one-chair barbershop. Black marble and gold, live open or closed hours, and the phone number up top.</p>
           </a>
         </div>
       </div>
     </section>
 
-    <!-- PROCESS -->
-    <section class="band" id="process">
+    <!-- PROCESS: a chalk line snapped across three survey stakes -->
+    <section class="sec" id="process">
       <div class="wrap">
-        <div class="head-row">
-          <h2 class="rv">How it works <span>Three steps</span></h2>
-          <p class="body rv">From the first call to launch day.</p>
+        <p class="label rv"><span>05</span><span>Process</span></p>
+        <div class="intro">
+          <h2 class="big rv">How it works. <span class="soft">Three <em class="ser">steps.</em></span></h2>
+          <p class="lede rv">From the first call to launch day.</p>
         </div>
-        <ol class="steps">
-          <li class="rv"><span class="when">Day 1</span><h3>Book a free call</h3><p>Tell us about your business and what you need. It takes 30 minutes.</p></li>
-          <li class="rv"><span class="when">Next 30 days</span><h3>Try us free</h3><p>We get to work right away. You see real designs before you pay a thing.</p></li>
-          <li class="rv"><span class="when">Launch</span><h3>Go live</h3><p>You give feedback, we make it right, and your new site or graphics go out.</p></li>
+        <ol class="chalk">
+          <li class="rv"><span class="stake"></span><span class="when">Day 1</span><h3>Book a free call</h3><p>Tell us about your business and what you need. It takes 30 minutes.</p></li>
+          <li class="rv"><span class="stake"></span><span class="when">Next 30 days</span><h3>Try us free</h3><p>We get to work right away. You see real designs before you pay a thing.</p></li>
+          <li class="rv"><span class="stake"></span><span class="when">Launch</span><h3>Go live</h3><p>You give feedback, we make it right, and your new site or graphics go out.</p></li>
         </ol>
       </div>
     </section>
 
-    <!-- FIT -->
-    <section class="band">
+    <!-- FIT: Yes and No, set huge -->
+    <section class="sec">
       <div class="wrap">
-        <h2 class="rv">Built for local pros <span>who want more calls</span></h2>
+        <p class="label rv"><span>06</span><span>Who it's for</span></p>
+        <h2 class="big rv">Built for local pros <span class="soft">who want more <em class="ser">calls<svg class="paint " viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 15 C 60 7, 120 19, 180 11 S 270 9, 297 13"/></svg></em></span></h2>
         <div class="fit">
           <div class="yes rv">
+            <p class="huge" aria-hidden="true">Yes</p>
             <h3>A great fit if you are</h3>
             <ul>
               <li>A landscaping or hardscape company</li>
@@ -220,6 +233,7 @@
             </ul>
           </div>
           <div class="no rv">
+            <p class="huge" aria-hidden="true">No</p>
             <h3>Not a fit if you</h3>
             <ul>
               <li>Want the cheapest option out there</li>
@@ -231,56 +245,65 @@
       </div>
     </section>
 
-    <!-- FOUNDER -->
-    <section class="band">
-      <div class="wrap founder">
-        <div class="mono rv"><span class="reeds" aria-hidden="true"></span><img src="monogram-corners-light.svg" alt="" width="200" height="166"></div>
-        <div class="rv">
-          <h2>Hi, I'm Nehilim Drolet <span>Founder</span></h2>
-          <p class="body">I'm a graphic designer with 6 years of experience in website and graphic design. I started Vivo Builds to give local service businesses the kind of design that makes people pick up the phone. You deal with me directly, from the first call to launch.</p>
+    <!-- FOUNDER: a pull quote, signed -->
+    <section class="sec founder">
+      <div class="wrap">
+        <p class="label rv"><span>07</span><span>Who you work with</span></p>
+        <blockquote class="pull rv"><p>You deal with me directly, from the <em class="ser">first call</em> to launch.</p></blockquote>
+        <div class="sig rv">
+          <div class="mono br"><img src="monogram-corners-light.svg" alt="" width="200" height="166"></div>
+          <div>
+            <h2 class="sig-name">Hi, I'm Nehilim Drolet <span>Founder</span></h2>
+            <p class="lede">I'm a graphic designer with 6 years of experience in website and graphic design. I started Vivo Builds to give local service businesses the kind of design that makes people pick up the phone.</p>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- FAQ -->
-    <section class="band" id="faq">
-      <div class="wrap split">
-        <div class="sticky">
-          <h2 class="rv">Questions <span>Answered</span></h2>
-          <p class="body rv">Anything else, email <a href="mailto:builtbyvivo@gmail.com">builtbyvivo@gmail.com</a>.</p>
+    <!-- FAQ: ruled list -->
+    <section class="sec" id="faq">
+      <div class="wrap faq-wrap">
+        <div class="faq-head">
+          <p class="label rv"><span>08</span><span>Questions</span></p>
+          <h2 class="big rv">Questions, <em class="ser">answered</em></h2>
+          <p class="lede rv">Anything else, email <a href="mailto:builtbyvivo@gmail.com">builtbyvivo@gmail.com</a>.</p>
         </div>
         <div class="faq">
-          <details class="rv"><summary>What if I don't see a difference?</summary><p>That's what the 30 day free trial is for. If you notice no difference, no worries. You walk away.</p></details>
-          <details class="rv"><summary>How much does it cost?</summary><p>It depends on what you need. We go over it on the free call so you get a clear price up front, with no pressure.</p></details>
-          <details class="rv"><summary>How long does it take?</summary><p>We move fast. You get a timeline on the call before any work starts.</p></details>
-          <details class="rv"><summary>I already have a website. Do I need a new one?</summary><p>Maybe not. On the call we look at what you have and tell you honestly what would help most.</p></details>
-          <details class="rv"><summary>Do you only work with landscapers and HVAC companies?</summary><p>No. Those are our main clients, along with builders and renovators, but we work with all kinds of local service businesses.</p></details>
+          <details class="rv"><summary><i>Q1</i>What if I don't see a difference?</summary><p>That's what the 30 day free trial is for. If you notice no difference, no worries. You walk away.</p></details>
+          <details class="rv"><summary><i>Q2</i>How much does it cost?</summary><p>It depends on what you need. We go over it on the free call so you get a clear price up front, with no pressure.</p></details>
+          <details class="rv"><summary><i>Q3</i>How long does it take?</summary><p>We move fast. You get a timeline on the call before any work starts.</p></details>
+          <details class="rv"><summary><i>Q4</i>I already have a website. Do I need a new one?</summary><p>Maybe not. On the call we look at what you have and tell you honestly what would help most.</p></details>
+          <details class="rv"><summary><i>Q5</i>Do you only work with landscapers and HVAC companies?</summary><p>No. Those are our main clients, along with builders and renovators, but we work with all kinds of local service businesses.</p></details>
         </div>
       </div>
     </section>
 
-    <!-- FINAL CTA: the gradient glowing behind the headline, framed by two lit Vs -->
+    <!-- FINAL: the lens returns, the headline fills the width -->
     <section class="final">
+      <div class="lens small" aria-hidden="true"><div class="lens-in"><div class="liq a"></div><div class="liq b"></div></div></div>
       <div class="wrap final-in">
-        <h2 class="rv">Ready to look as good <span>as your work?</span></h2>
-        <p class="body rv">Book a free 30 minute call. Then try us free for 30 days.</p>
-        <a class="btn arrow rv" href="https://calendly.com/builtbyvivo/30min" target="_blank" rel="noopener">Book a free call <span class="dot"><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+        <p class="label rv"><span>09</span><span>Next step</span></p>
+        <h2 class="mega2"><span class="ln"><span class="lw">Ready to look</span></span><span class="ln"><span class="lw">as good as</span></span><span class="ln"><span class="lw">your <em class="ser">work?<svg class="paint " viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 15 C 60 7, 120 19, 180 11 S 270 9, 297 13"/></svg></em></span></span></h2>
+        <div class="final-foot">
+          <p class="lede rv">Book a free 30 minute call. Then try us free for 30 days.</p>
+          <a class="btn big rv" href="https://calendly.com/builtbyvivo/30min" target="_blank" rel="noopener"><span>Book a free call</span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
       </div>
     </section>
   </main>
 
   <footer class="foot">
-    <div class="wrap foot-in">
-      <img src="logo-light.svg" alt="Vivo Builds" width="128" height="30" loading="lazy">
-      <ul>
-        <li><a href="mailto:builtbyvivo@gmail.com">builtbyvivo@gmail.com</a></li>
-        <li><a href="https://www.instagram.com/vivobuilds/" target="_blank" rel="noopener">Instagram @vivobuilds</a></li>
-      </ul>
-      <p>&copy; <span id="year">2026</span> Vivo Builds</p>
+    <div class="wrap">
+      <a class="mail" href="mailto:builtbyvivo@gmail.com">builtbyvivo<span>@gmail.com</span></a>
+      <div class="foot-row">
+        <img src="logo-light.svg" alt="Vivo Builds" width="110" height="26" loading="lazy">
+        <a href="https://www.instagram.com/vivobuilds/" target="_blank" rel="noopener">Instagram @vivobuilds</a>
+        <p>&copy; <span id="year">2026</span> Vivo Builds</p>
+      </div>
     </div>
   </footer>
 
-  <script src="home.js" defer></script>
-  <script src="motion.js" defer></script>
+  <div class="cross" aria-hidden="true"><span class="cx"></span><span class="cy"></span><b></b></div>
+  <script src="site.js" defer></script>
 </body>
 </html>
