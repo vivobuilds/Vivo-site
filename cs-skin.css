@@ -1,0 +1,31 @@
+/* Case study in the "Marking paint" language: same fonts, warm glows, hard edges, mono labels, bracket corners.
+   Loaded after home.css and motion.css, so it only overrides. */
+:root { --serif: "Instrument Serif", Georgia, serif; --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace; --bg: #0B0B0B; }
+body { background: #0B0B0B; }
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(50vw 50vw at 0% 70%, rgba(233,94,20,.14), transparent 70%), radial-gradient(45vw 45vw at 100% 20%, rgba(199,71,14,.12), transparent 70%); }
+
+/* hard edges instead of rounded cards */
+.btn, .btn.sm, .ic, .back, .bar-nav .links, .bar-nav .links a, .links .ind { border-radius: 999px !important; }
+.probs li, .tile, .checks li, .fit > div, .faq details, .ph, .steps li, .art, .poster, .gallery img, .d-desk, .stats > *, .cs-shot img { border-radius: 2px !important; }
+.hero.cs .frame { border-radius: 0; }
+.btn.arrow { padding: 0 22px; min-height: 56px; }
+.btn .dot { width: auto; height: auto; background: none; color: inherit; }
+.bar-nav .links { background: rgba(11,11,11,.55); }
+
+/* type: mono labels, serif accents */
+.eyebrow, .when, .ph-tag, .pill-tag { font-family: var(--mono) !important; font-weight: 500 !important; font-size: 12px !important; letter-spacing: .04em; color: var(--coral) !important; background: none !important; box-shadow: none !important; padding: 0 !important; }
+.eyebrow { display: flex; align-items: center; gap: 14px; }
+.eyebrow::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, rgba(244,243,239,.18), transparent); }
+.hero .eyebrow::after { display: none; }
+h2 { font-weight: 600; letter-spacing: -.045em; }
+h2 span { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spacing: -.01em; color: var(--text); }
+
+/* bracket corners on the screenshots */
+.gallery figure, .cs-shot { position: relative; }
+.gallery figure::before, .gallery figure::after { content: ""; position: absolute; width: 22px; height: 22px; border: 2px solid var(--coral); pointer-events: none; z-index: 2; }
+.gallery figure::before { left: -10px; top: -10px; border-right: 0; border-bottom: 0; }
+.gallery figure::after { right: -10px; top: calc(min(100%, (100vw) * .625) - 12px); border-left: 0; border-top: 0; display: none; }
+
+/* the cursor ring becomes the survey crosshair */
+.ptr { border: 0 !important; background: linear-gradient(var(--coral), var(--coral)) center / 22px 1px no-repeat, linear-gradient(var(--coral), var(--coral)) center / 1px 22px no-repeat !important; }
+.ptr.big { background: linear-gradient(var(--coral), var(--coral)) center / 44px 1px no-repeat, linear-gradient(var(--coral), var(--coral)) center / 1px 44px no-repeat !important; }

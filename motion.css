@@ -1,0 +1,123 @@
+/* Vivo Builds motion layer.
+   One easing family, transforms and opacity only (plus clip-path and small blurs on entrance).
+   Everything sits behind .js, which the inline script only sets when the visitor allows motion. */
+:root {
+  --flow: cubic-bezier(.22, 1, .36, 1);      /* long, soft deceleration: entrances and drifts */
+  --spring: cubic-bezier(.34, 1.56, .64, 1); /* small overshoot: things that snap back */
+}
+
+/* ---------- Page to page: the old page dissolves, the new one settles in ---------- */
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: vt-out .45s var(--flow) both; }
+::view-transition-new(root) { animation: vt-in .8s var(--flow) both; }
+@keyframes vt-out { to { opacity: 0; transform: scale(.985); filter: blur(8px); } }
+@keyframes vt-in { from { opacity: 0; transform: scale(1.015); filter: blur(8px); } }
+
+/* ---------- Scroll progress hairline ---------- */
+.js .progress { position: fixed; left: 0; top: 0; z-index: 70; width: 100%; height: 2px; background: var(--coral); transform: scaleX(var(--p, 0)); transform-origin: 0 50%; pointer-events: none; }
+
+/* ---------- Hero: the gradient as liquid, two layers drifting against each other ---------- */
+/* fades are painted on top instead of masked, so the drifting layers stay on the GPU */
+.js .bg.alive { background: none; -webkit-mask: none; mask: none; }
+.js .hero:not(.cs) .frame { background: var(--bg); }
+.bg .drift { position: absolute; inset: 0; will-change: transform; }
+.bg .liq { position: absolute; inset: -14%; background: url(img/hero-c.jpg) center / cover; will-change: transform; }
+.bg .liq.a { animation: liq-a 24s ease-in-out infinite alternate; }
+.bg .liq.b { opacity: .55; animation: liq-b 33s ease-in-out infinite alternate; }
+.bg .shade { position: absolute; inset: 0; background: linear-gradient(180deg, var(--bg) 0%, rgba(11,11,11,.5) 12%, rgba(11,11,11,0) 30%, rgba(11,11,11,0) 55%, rgba(11,11,11,.65) 78%, var(--bg) 95%), radial-gradient(45% 40% at 50% 50%, rgba(5,5,5,.42), rgba(5,5,5,0)); }
+@media (max-width: 899px) { .bg .liq { background-image: url(img/hero-c-1200.jpg); } }
+@keyframes liq-a {
+  0%   { transform: translate3d(-4%, 0, 0) scale(1.04) skewX(0deg); }
+  50%  { transform: translate3d(2%, -2%, 0) scale(1.1) skewX(-2.5deg); }
+  100% { transform: translate3d(5%, 1.5%, 0) scale(1.06) skewX(2deg); }
+}
+@keyframes liq-b {
+  0%   { transform: scaleX(-1) translate3d(-5%, 2%, 0) scale(1.12) skewX(2deg); }
+  100% { transform: scaleX(-1) translate3d(6%, -2%, 0) scale(1.05) skewX(-3deg); }
+}
+.js .hero .bg { animation: bg-in 2.2s var(--flow) both; }
+@keyframes bg-in { from { opacity: 0; transform: scale(1.12); } }
+
+/* ---------- Headlines: words rise out of a mask, blur clearing ---------- */
+.js .rv.words { opacity: 1; transform: none; }
+.js .words .w { display: inline-block; overflow: hidden; vertical-align: top; padding: 0 .02em .2em; margin: 0 -.02em -.2em; }
+.js .words .wi { display: inline-block; opacity: 0; filter: blur(10px); transform: translate3d(0, 108%, 0) rotate(4deg); transform-origin: 0 100%;
+  transition: transform 1.2s var(--flow), opacity 1s var(--flow), filter 1s var(--flow); transition-delay: calc(var(--i) * 55ms + var(--d, 0s)); }
+.js .words.in .wi { opacity: 1; filter: none; transform: none; }
+
+/* ---------- Everything else flows up out of a soft blur ---------- */
+.js .rv { opacity: 0; transform: translate3d(0, 44px, 0) scale(.985);
+  transition: opacity 1s var(--flow) var(--d, 0s), transform 1.3s var(--flow) var(--d, 0s); }
+.js .rv.in { opacity: 1; transform: none; }
+
+/* ---------- Work images unmask like liquid spreading, then settle ---------- */
+.js .case-img, .js .c-shot .desk { clip-path: inset(14% 12% 14% 12% round 48px); transition: clip-path 1.5s var(--flow) .15s; }
+.js .rv.in .case-img { clip-path: inset(0 round 20px); }
+.js .rv.in .c-shot .desk { clip-path: inset(0 round 14px); }
+.js .case-img img { transform: scale(1.14); transition: transform 2s var(--flow) .1s; }
+.js .rv.in .case-img img { transform: none; }
+.js .c-shot .mob { opacity: 0; transform: translate3d(0, 30%, 0) rotate(6deg); transition: opacity 1s var(--flow) .45s, transform 1.4s var(--flow) .45s; }
+.js .rv.in .c-shot .mob { opacity: 1; transform: none; }
+/* hover: the screenshot leans in, the phone lifts */
+.js .c-shot .desk { transition: clip-path 1.5s var(--flow) .15s, scale .8s var(--flow); }
+.js .concept:hover .c-shot .desk, .js .case:hover .case-img img { scale: 1.035; }
+.js .case-img img { transition: transform 2s var(--flow) .1s, scale .8s var(--flow); }
+.js .concept:hover .c-shot .mob { transform: translate3d(0, -6%, 0) rotate(-2deg); transition-delay: 0s; transition-duration: .8s; }
+
+/* ---------- Cards: tilt toward the cursor, a soft light follows it ---------- */
+.js .rv.in.tilt { transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translate3d(0, var(--lift, 0px), 0);
+  transition: opacity 1s var(--flow) var(--d, 0s), transform .7s var(--flow); }
+.spot { position: absolute; inset: 0; z-index: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .6s var(--flow);
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,.075), rgba(255,255,255,0) 60%); }
+:hover > .spot { opacity: 1; }
+.js .concept:active, .js .case:active, .js .next:active { scale: .985; transition: scale .2s var(--flow); }
+
+/* ---------- Buttons: pulled toward the cursor, filled from where you enter, ripple on press ---------- */
+.js .btn, .js .ic { transition: background-color .3s var(--flow), translate .6s var(--spring), transform .2s var(--flow); }
+.js .btn { overflow: hidden; isolation: isolate; }
+.js .btn:active { transform: scale(.96); }
+.btn .fill { position: absolute; left: var(--bx, 50%); top: var(--by, 50%); z-index: -1; width: 12px; height: 12px; margin: -6px; border-radius: 50%; background: #FF8463; transform: scale(0); transition: transform .7s var(--flow); pointer-events: none; }
+.js .btn.ghost, .btn.ghost { color: #fff; }
+.btn.ghost .fill { background: rgba(255,255,255,.16); }
+.btn:hover .fill { transform: scale(60); }
+.btn .dot { transition: transform .5s var(--spring), translate .6s var(--spring); }
+.ripple { position: absolute; z-index: -1; width: 12px; height: 12px; margin: -6px; border-radius: 50%; background: rgba(255,255,255,.45); pointer-events: none; animation: ripple .8s var(--flow) forwards; }
+@keyframes ripple { from { transform: scale(0); opacity: 1; } to { transform: scale(50); opacity: 0; } }
+
+/* ---------- Nav: a pill glides between links; the bar tucks away on the way down ---------- */
+.js .bar-nav .links { position: relative; }
+.js .bar-nav .links a { position: relative; z-index: 1; }
+.js .bar-nav .links a:hover { background: none; box-shadow: none; }
+.links .ind { position: absolute; left: 0; top: 5px; bottom: 5px; width: 0; z-index: 0; border-radius: 999px; background: rgba(255,255,255,.14); box-shadow: inset 0 1px 0 rgba(255,255,255,.25); opacity: 0;
+  transition: transform .55s var(--spring), width .55s var(--spring), opacity .3s var(--flow); }
+.js .top { transition: transform .7s var(--flow), background-color .4s; }
+.js .top.hide { transform: translate3d(0, -120%, 0); }
+
+/* ---------- Trades: a slow river that leans with your scroll ---------- */
+.js .marquee { -webkit-mask: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+.js .track.moving { flex-wrap: nowrap; justify-content: flex-start; width: max-content; max-width: none; margin: 0; padding: 0; animation: river 60s linear infinite; }
+.js .track.moving span:last-child::after { display: block; }
+.js .marquee:hover .track.moving { animation-play-state: paused; }
+@keyframes river { to { transform: translate3d(-50%, 0, 0); } }
+
+/* ---------- Things in the service tiles float, as if on water ---------- */
+@keyframes bob { from { translate: 0 0; } to { translate: 0 -8px; } }
+.js .art-chat .msg { animation: bob 4.6s ease-in-out infinite alternate; }
+.js .art-chat .msg.me { animation-delay: -2.3s; }
+.js .post { animation: bob 6s ease-in-out -1s infinite alternate; }
+.js .flyer { animation: bob 7s ease-in-out -3s infinite alternate; }
+.js .truck { animation: bob 8s ease-in-out -5s infinite alternate; }
+.js .art-form .f-btn { animation: bob 5s ease-in-out -2s infinite alternate; }
+.js .mono img { animation: bob 7s ease-in-out infinite alternate; }
+
+/* ---------- Steps: each card fills as you scroll through the process ---------- */
+.js .steps li::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--coral); transform: scaleX(var(--f, 0)); transform-origin: 0 50%; transition: transform .3s linear; }
+
+/* ---------- The final call to action breathes ---------- */
+.js .final::before { animation: liq-a 26s ease-in-out infinite alternate; }
+
+/* ---------- Cursor: a ring that trails behind and swells over anything clickable ---------- */
+.ptr { position: fixed; left: 0; top: 0; z-index: 90; width: 32px; height: 32px; margin: -16px 0 0 -16px; border-radius: 50%; border: 1px solid rgba(255,255,255,.55); pointer-events: none; opacity: 0; transition: opacity .3s var(--flow), width .45s var(--spring), height .45s var(--spring), margin .45s var(--spring), border-color .3s, background-color .3s; }
+.ptr.on { opacity: 1; }
+.ptr.big { width: 60px; height: 60px; margin: -30px 0 0 -30px; border-color: rgba(255,255,255,.35); background: rgba(255,255,255,.06); }
+@media (hover: none), (pointer: coarse) { .ptr { display: none; } }
