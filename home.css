@@ -320,9 +320,9 @@ a:hover .dot { transform: rotate(-45deg); }
 .btn.ghost { min-height: 60px; background: rgba(255,255,255,.1); box-shadow: inset 0 0 0 1px rgba(255,255,255,.22); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
 .btn.ghost:hover { background: rgba(255,255,255,.18); }
 
-/* the gradient B image, darkened behind the text and feathered into the black page on every side */
+/* the gradient B image, darkened behind the text and feathered into the black page at the top and bottom */
 .hero:not(.cs) { padding: 0; }
 .hero:not(.cs) .frame { border-radius: 0; }
 .hero:not(.cs) .frame::after { display: none; }
-.bg { position: absolute; inset: 0; z-index: -1; background: radial-gradient(45% 40% at 50% 50%, rgba(5,5,5,.4), rgba(5,5,5,0)), url(img/hero-b.jpg) center / cover; -webkit-mask: radial-gradient(closest-side, #000 25%, rgba(0,0,0,.55) 62%, transparent 100%); mask: radial-gradient(closest-side, #000 25%, rgba(0,0,0,.55) 62%, transparent 100%); }
-@media (max-width: 899px) { .bg { background-image: radial-gradient(45% 40% at 50% 50%, rgba(5,5,5,.4), rgba(5,5,5,0)), url(img/hero-b-1200.jpg); -webkit-mask: radial-gradient(closest-side, #000 25%, rgba(0,0,0,.55) 62%, transparent 100%); mask: radial-gradient(closest-side, #000 25%, rgba(0,0,0,.55) 62%, transparent 100%); } }
+.bg { position: absolute; inset: 0; z-index: -1; background: radial-gradient(45% 40% at 50% 50%, rgba(5,5,5,.4), rgba(5,5,5,0)), url(img/hero-b.jpg) center / cover; -webkit-mask: linear-gradient(180deg, transparent 0%, rgba(0,0,0,.5) 12%, #000 30%, #000 55%, rgba(0,0,0,.35) 78%, transparent 95%); mask: linear-gradient(180deg, transparent 0%, rgba(0,0,0,.5) 12%, #000 30%, #000 55%, rgba(0,0,0,.35) 78%, transparent 95%); }
+@media (max-width: 899px) { .bg { background-image: radial-gradient(45% 40% at 50% 50%, rgba(5,5,5,.4), rgba(5,5,5,0)), url(img/hero-b-1200.jpg); -webkit-mask: linear-gradient(180deg, transparent 0%, rgba(0,0,0,.5) 12%, #000 30%, #000 55%, rgba(0,0,0,.35) 78%, transparent 95%); mask: linear-gradient(180deg, transparent 0%, rgba(0,0,0,.5) 12%, #000 30%, #000 55%, rgba(0,0,0,.35) 78%, transparent 95%); } }
