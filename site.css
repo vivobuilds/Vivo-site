@@ -316,7 +316,7 @@ a:hover .go .ar { transform: translateX(6px); }
 .faq details p { color: var(--mute); padding: 0 56px 28px 44px; max-width: 60ch; }
 
 /* final */
-.final { position: relative; overflow: hidden; isolation: isolate; padding: clamp(120px, 16vw, 220px) 0 clamp(80px, 10vw, 140px); margin-top: clamp(96px, 12vw, 160px); border-top: 1px solid var(--line); }
+.final { position: relative; overflow: hidden; isolation: isolate; padding: clamp(120px, 16vw, 220px) 0 clamp(80px, 10vw, 140px); margin-top: clamp(96px, 12vw, 160px); }
 .lens.small { right: auto; left: 50%; top: 50%; width: min(70vw, 900px); translate: -50% -50%; opacity: .75; }
 .mega2 { font-size: clamp(52px, 10vw, 168px); font-weight: 700; line-height: .9; letter-spacing: -.06em; text-shadow: 0 0 40px rgba(255,255,255,.18); }
 .mega2 .ser { font-weight: 400; font-size: 1.08em; }
@@ -442,3 +442,8 @@ html, body { overflow-x: clip; }
 .cross b { display: none; }
 .intro.stack .lede { justify-self: start; text-align: left; margin: 0; }
 @media (min-width: 900px) { [data-hero="edge"] .hero .lens { width: min(50vw, 740px); right: -14vw; top: 8vh; } }
+/* final: the planet fades into the page at the top and bottom instead of a hard cut */
+.final::before, .final::after { content: ""; position: absolute; left: 0; right: 0; z-index: 0; pointer-events: none; height: 38%; }
+.final::before { top: 0; background: linear-gradient(var(--bg), rgba(11,11,11,.85) 30%, transparent); }
+.final::after { bottom: 0; height: 22%; background: linear-gradient(transparent, var(--bg)); }
+.final > .wrap { position: relative; z-index: 1; }
