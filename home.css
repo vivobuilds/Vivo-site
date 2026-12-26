@@ -323,3 +323,11 @@ a:hover .dot { transform: rotate(-45deg); }
 .hero:not(.cs) .frame::after { display: none; }
 .bg { position: absolute; inset: 0; z-index: -1; background: radial-gradient(45% 40% at 50% 50%, rgba(5,5,5,.4), rgba(5,5,5,0)), url(img/hero-c.jpg) center / cover; -webkit-mask: linear-gradient(180deg, transparent 0%, rgba(0,0,0,.5) 12%, #000 30%, #000 55%, rgba(0,0,0,.35) 78%, transparent 95%); mask: linear-gradient(180deg, transparent 0%, rgba(0,0,0,.5) 12%, #000 30%, #000 55%, rgba(0,0,0,.35) 78%, transparent 95%); }
 @media (max-width: 899px) { .bg { background-image: radial-gradient(45% 40% at 50% 50%, rgba(5,5,5,.4), rgba(5,5,5,0)), url(img/hero-c-1200.jpg); -webkit-mask: linear-gradient(180deg, transparent 0%, rgba(0,0,0,.5) 12%, #000 30%, #000 55%, rgba(0,0,0,.35) 78%, transparent 95%); mask: linear-gradient(180deg, transparent 0%, rgba(0,0,0,.5) 12%, #000 30%, #000 55%, rgba(0,0,0,.35) 78%, transparent 95%); } }
+
+/* white text that sits on the gradient: final heading fully white, and a soft glow on all of it */
+.final h2, .final h2 span { color: #fff; }
+.final .body { color: rgba(255,255,255,.88); }
+.hero h1, .hero .sub, .hero .trial, .hero .eyebrow, .btn.ghost, .final h2, .final .body, .next h3, .next p, .next .tag {
+  text-shadow: 0 0 18px rgba(255,255,255,.35), 0 0 2px rgba(255,255,255,.2);
+}
+.hero:not(.cs) .trial { color: rgba(255,255,255,.88); }
