@@ -1,10 +1,8 @@
-/* Case study in the "Marking paint" language: same fonts, survey grid, hard edges, mono labels, bracket corners.
+/* Case study in the "Marking paint" language: same fonts, warm glows, hard edges, mono labels, bracket corners.
    Loaded after home.css and motion.css, so it only overrides. */
 :root { --serif: "Instrument Serif", Georgia, serif; --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace; --bg: #0B0B0B; }
 body { background: #0B0B0B; }
-body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: .35;
-  background: linear-gradient(rgba(244,243,239,.1) 1px, transparent 1px) 0 0 / 96px 96px, linear-gradient(90deg, rgba(244,243,239,.1) 1px, transparent 1px) 0 0 / 96px 96px;
-  -webkit-mask: radial-gradient(120% 90% at 50% 40%, #000, transparent); mask: radial-gradient(120% 90% at 50% 40%, #000, transparent); }
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(50vw 50vw at 0% 70%, rgba(233,94,20,.14), transparent 70%), radial-gradient(45vw 45vw at 100% 20%, rgba(199,71,14,.12), transparent 70%); }
 
 /* hard edges instead of rounded cards */
 .btn, .btn.sm, .ic, .back, .bar-nav .links, .bar-nav .links a, .links .ind { border-radius: 4px !important; }

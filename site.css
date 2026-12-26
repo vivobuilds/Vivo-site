@@ -34,10 +34,18 @@ a { color: inherit; }
 .skip:focus { top: 12px; }
 .wrap { max-width: 1440px; margin: 0 auto; padding: 0 var(--pad); }
 
-/* survey grid behind everything: 96px squares, very faint */
-.grid-bg { position: fixed; inset: 0; z-index: -1; pointer-events: none;
-  background: linear-gradient(var(--line) 1px, transparent 1px) 0 0 / 96px 96px, linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0 / 96px 96px;
-  opacity: .35; -webkit-mask: radial-gradient(120% 90% at 50% 40%, #000, transparent); mask: radial-gradient(120% 90% at 50% 40%, #000, transparent); }
+/* Gold Edge glows instead of a grid: one faint warm light that drifts behind everything, plus a glow per section */
+.grid-bg { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+.grid-bg::before, .grid-bg::after { content: ""; position: absolute; border-radius: 50%; filter: blur(80px); will-change: transform; }
+.grid-bg::before { width: 60vw; height: 60vw; left: -25vw; top: 30vh; background: radial-gradient(closest-side, rgba(233,94,20,.16), rgba(104,29,6,.10) 60%, transparent); animation: glow-a 34s ease-in-out infinite alternate; }
+.grid-bg::after { width: 50vw; height: 50vw; right: -20vw; bottom: -20vh; background: radial-gradient(closest-side, rgba(199,71,14,.14), transparent 70%); animation: glow-b 41s ease-in-out infinite alternate; }
+@keyframes glow-a { to { transform: translate3d(14vw, -18vh, 0) scale(1.15); } }
+@keyframes glow-b { to { transform: translate3d(-12vw, -30vh, 0) scale(.9); } }
+.sec::before { content: ""; position: absolute; z-index: -1; pointer-events: none; top: 0; width: min(70vw, 900px); aspect-ratio: 1.6; border-radius: 50%; filter: blur(60px);
+  background: radial-gradient(closest-side, rgba(233,94,20,.28), rgba(104,29,6,.14) 55%, transparent); }
+.sec:nth-of-type(odd)::before { right: -20vw; }
+.sec:nth-of-type(even)::before { left: -24vw; top: 20%; }
+@media (prefers-reduced-motion: reduce) { .grid-bg::before, .grid-bg::after { animation: none; } }
 
 /* ---------- Type ---------- */
 .ser { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spacing: -.01em; position: relative; white-space: nowrap; }
