@@ -5,7 +5,7 @@
 
   // Nav gets a dark backing once the page scrolls past the top
   var top = document.querySelector('.top');
-  function onScroll() { top && top.classList.toggle('scrolled', scrollY > 40); }
+  function onScroll() { if (!top) return; top.classList.toggle('scrolled', scrollY > 40); top.classList.toggle('past-hero', scrollY > innerHeight * .5); }
   onScroll();
   addEventListener('scroll', onScroll, { passive: true });
 

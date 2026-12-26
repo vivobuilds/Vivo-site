@@ -311,3 +311,6 @@ a:hover .dot { transform: rotate(-45deg); }
 .hero:not(.cs) .handset { -webkit-mask: linear-gradient(180deg, #000 40%, transparent 80%); mask: linear-gradient(180deg, #000 40%, transparent 80%); }
 .hero .eyebrow { color: #FFB3C8; }
 .track span:last-child::after { display: none; }
+/* front page: the logo lives in the hero; the nav logo only fades in once the hero scrolls away */
+.brand { transition: opacity .3s var(--ease); }
+body:has(.hero:not(.cs)) .top:not(.past-hero) .brand { opacity: 0; pointer-events: none; }
