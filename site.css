@@ -318,7 +318,7 @@ a:hover .go .ar { transform: translateX(6px); }
 /* final */
 .final { position: relative; overflow: hidden; isolation: isolate; padding: clamp(120px, 16vw, 220px) 0 clamp(80px, 10vw, 140px); margin-top: clamp(96px, 12vw, 160px); }
 .lens.small { right: auto; left: 50%; top: 50%; width: min(70vw, 900px); translate: -50% -50%; opacity: .75; }
-.mega2 { font-size: clamp(52px, 10vw, 168px); font-weight: 700; line-height: .9; letter-spacing: -.06em; text-shadow: 0 0 40px rgba(255,255,255,.18); }
+.mega2 { font-size: clamp(52px, 10vw, 168px); font-weight: 700; line-height: .9; letter-spacing: -.06em; filter: drop-shadow(0 0 24px rgba(255,255,255,.16)); /* on the heading, not the text: the .ln line boxes clip text-shadow into hard edges */ }
 .mega2 .ser { font-weight: 400; font-size: 1.08em; }
 .final-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 28px; margin-top: clamp(40px, 5vw, 64px); }
 .final-foot .lede { color: rgba(244,243,239,.88); text-shadow: 0 0 18px rgba(255,255,255,.25); }
