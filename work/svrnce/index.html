@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SVRNCE</title>
+<meta name="robots" content="noindex">
+<meta name="claude:search" content="Online store for SVRNCE, a clothing brand. Scrolling cuts the front page in two and it opens like an eyelid, cartoon style, onto a huge staring eye. Visitors pick a size for the GORE tee or TRIBAL long sleeve and add it to a bag. Paper, blood red and black, with rough photocopied eyes, teeth and tribal line work.">
+<meta name="description" content="SVRNCE. Separate From The Ordinary. Drop 1: GORE and TRIBAL.">
+<link rel="icon" href="img/icon.png">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#gore">Skip to the shirts</a>
+<div class="nav" id="nav">
+  <nav class="l" aria-label="Main"><a href="#gore">Shop</a><a href="#story">Story</a></nav>
+  <a class="home" href="#top" aria-label="SVRNCE, back to top"><span class="logo"></span></a>
+  <button id="openbag" type="button">Bag (<span id="count">0</span>)</button>
+</div>
+
+<main id="top">
+  <h1 class="sever" id="sever" aria-label="SVRNCE. Separate From The Ordinary.">
+    <span class="stage">
+      <span class="eye"><img src="img/eye.webp" srcset="img/eye-small.webp 1900w, img/eye.webp 3496w" sizes="(max-aspect-ratio:1/1) 178vw, 100vw" alt="" width="3496" height="2185" fetchpriority="high"><img class="iris" id="iris" src="img/iris.webp" alt=""><i class="lid u"></i><i class="lid d"></i></span>
+      <span class="cap wide" aria-hidden="true"><b class="mael">SEE CLEARLY</b><span class="ink">See clearly</span></span>
+      <span class="fibs"><span class="fib"></span><span class="fib"></span></span>
+      <span class="half b"><picture><source media="(max-width:860px)" srcset="img/front-phone.jpg"><img src="img/front.jpg" alt=""></picture></span>
+      <span class="half t"><picture><source media="(max-width:860px)" srcset="img/front-phone.jpg"><img src="img/front.jpg" alt=""></picture></span>
+    </span>
+  </h1>
+  <div id="shop"></div>
+  <section class="story" id="story">
+    <h2 class="wide"><span class="no" data-t="Realistic">Realistic<svg viewBox="0 0 1000 160" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M18 96C210 62 420 74 610 58S900 52 984 40C800 82 420 92 60 118c260-10 620-34 900-46C700 104 380 116 130 138"/></svg></span><br><span class="ink">for wh</span><span class="o">o<img src="img/iris.webp" alt=""></span><span class="ink">?</span></h2>
+    <p class="why">We’re two best friends making clothes for teenagers who keep getting told what’s realistic for them.</p>
+    <p class="clear">SVRNCE means cutting ties with that. The eyes are what comes after, when you finally see clearly.</p>
+  </section>
+</main>
+
+<footer class="end">
+  <span class="logo" role="img" aria-label="SVRNCE"></span>
+  <div class="sign"><p class="tag">Separate From The Ordinary.</p>
+  <nav aria-label="Footer"><a href="#gore">GORE</a><a href="#tribal">TRIBAL</a><a href="#story">Story</a><a href="#top">Back to top</a></nav></div>
+</footer>
+
+<dialog id="bag" aria-labelledby="bagt"><div class="bag">
+  <header><h2 class="wide" id="bagt">Bag</h2><button type="button" id="closebag">Close</button></header>
+  <ul id="lines"></ul>
+  <p class="empty" id="empty">Your bag is empty. Pick a size on GORE or TRIBAL to start.</p>
+  <footer id="foot"><div class="row wide"><span>Total</span><span id="total"></span></div><p class="note">USD. Shipping is added at checkout.</p>
+  <button class="go" type="button" id="checkout">Check out</button><p class="note" id="cnote" role="status"></p></footer>
+</div></dialog>
+<script src="shop.js"></script>
+</body>
+</html>
