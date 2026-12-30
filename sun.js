@@ -78,26 +78,12 @@
     all('.hero [data-scramble]').forEach(function (s) { setTimeout(function () { scramble(s); }, 700); });
   }, 60);
 
-  // ---- buttons: liquid fill from the cursor, magnetic pull
+  // ---- buttons: liquid fill from the cursor
   all('.btn').forEach(function (b) {
     var f = d.createElement('span'); f.className = 'fill'; b.appendChild(f);
     b.addEventListener('pointerenter', function (e) { var r = b.getBoundingClientRect(); f.style.left = (e.clientX - r.left) + 'px'; f.style.top = (e.clientY - r.top) + 'px'; });
     b.addEventListener('pointerleave', function (e) { var r = b.getBoundingClientRect(); f.style.left = (e.clientX - r.left) + 'px'; f.style.top = (e.clientY - r.top) + 'px'; });
   });
-  if (fine) {
-    all('.mag').forEach(function (b) {
-      b.addEventListener('pointermove', function (e) { var r = b.getBoundingClientRect(); b.style.transform = 'translate(' + ((e.clientX - r.left - r.width / 2) * 0.18).toFixed(1) + 'px,' + ((e.clientY - r.top - r.height / 2) * 0.28).toFixed(1) + 'px)'; });
-      b.addEventListener('pointerleave', function () { b.style.transform = ''; });
-    });
-    // glossy light follows the pointer across cards and tiles
-    all('.card, .tile').forEach(function (c) {
-      c.addEventListener('pointermove', function (e) { var r = c.getBoundingClientRect(); c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px'); });
-    });
-    all('.tile').forEach(function (t) {
-      t.addEventListener('pointermove', function (e) { var r = t.getBoundingClientRect(); var x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; t.style.transform = 'perspective(1200px) rotateY(' + (x * 5).toFixed(2) + 'deg) rotateX(' + (-y * 5).toFixed(2) + 'deg)'; });
-      t.addEventListener('pointerleave', function () { t.style.transform = ''; });
-    });
-  }
 
   // ---- one scroll loop for everything tied to position
   var heroSun = d.querySelector('.hero .sun'), finalSun = d.querySelector('.final .sun'), final = d.querySelector('.final');
@@ -133,7 +119,7 @@
     bands.forEach(function (b) {
       var r = b.getBoundingClientRect(); if (r.bottom < 0 || r.top > vh) return;
       var p = (vh - r.top) / (vh + r.height);
-      b.querySelector('.band-glow').style.transform = 'translate3d(' + ((p - .5) * -8).toFixed(2) + '%,' + ((p - .5) * 14).toFixed(2) + '%,0) scale(' + (1 + p * .12).toFixed(3) + ')';
+      var g = b.querySelector('.band-glow'); if (g) g.style.transform = 'translate3d(' + ((p - .5) * -8).toFixed(2) + '%,' + ((p - .5) * 14).toFixed(2) + '%,0) scale(' + (1 + p * .12).toFixed(3) + ')';
     });
 
     // manifesto: light words up to the reading line
