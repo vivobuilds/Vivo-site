@@ -97,7 +97,7 @@ ul, ol { list-style: none; }
 .title { font-size: clamp(48px, 9.4vw, 156px); font-weight: 700; line-height: .9; letter-spacing: -.05em; text-shadow: 0 0 40px rgba(0,0,0,.35); }
 .title .ln { display: block; overflow: hidden; padding: .06em .06em .1em; margin: -.06em -.06em -.1em; }
 .title .lw { display: inline-block; }
-.title em { font-size: .5em; letter-spacing: -.02em; vertical-align: .32em; margin-right: .2em; text-transform: none; color: rgba(244,243,239,.9); }
+.title em { font-size: .6em; letter-spacing: -.01em; vertical-align: baseline; margin-right: .08em; text-transform: none; color: rgba(244,243,239,.9); }
 .hero-sub { margin-top: 28px; font-size: clamp(17px, 1.4vw, 20px); color: rgba(244,243,239,.82); max-width: 44ch; }
 .cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 36px; }
 .note { margin-top: 20px; font: 500 12px/1.5 var(--mono); color: rgba(244,243,239,.6); text-wrap: balance; }
