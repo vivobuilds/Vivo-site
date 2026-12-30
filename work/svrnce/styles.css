@@ -1,0 +1,208 @@
+/* SVRNCE. Everything here is taken from the eye: black, the white of the eye, and the red of its veins. */
+@font-face{font-family:Archivo;src:url(fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+/* MAELSTROM by Chung-Deh Tien, listed on DaFont as 100% free. Capitals and ? only: no numbers, no lowercase */
+@font-face{font-family:Maelstrom;src:url(fonts/maelstrom.woff2) format("woff2");font-display:swap}
+.mael{font:400 1em/1.2 Maelstrom,Archivo,sans-serif;letter-spacing:0;white-space:nowrap;pointer-events:none}
+:root{color-scheme:light;--paper:#dbd4cb;--red:#8c0d1f;--ink:#0d0c0d;--gut:clamp(16px,2.8vw,40px);--line:2px solid var(--ink)}
+*{box-sizing:border-box;min-width:0;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{background:var(--paper);color:var(--ink);font:500 17px/1.45 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+main{overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+button,input{font:inherit;color:inherit;letter-spacing:inherit}
+button{cursor:pointer;background:none;border:0;padding:0;border-radius:0}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+[hidden]{display:none!important}
+.wide{font-stretch:112%;font-weight:700;letter-spacing:-.035em;line-height:1}
+.skip{position:fixed;left:8px;top:-60px;z-index:50;background:var(--ink);color:var(--paper);padding:12px 16px}.skip:focus{top:8px}
+.logo{display:block;background:currentColor;aspect-ratio:4012/936;-webkit-mask:url(img/logo.svg) center/contain no-repeat;mask:url(img/logo.svg) center/contain no-repeat}
+
+/* corner navigation */
+.nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:0 var(--gut);height:64px;font-weight:600;font-size:15px;color:var(--ink);transition:background .25s,color .25s}
+.nav a,.nav button{display:flex;align-items:center;min-height:44px;text-decoration:none}
+.nav a:hover,.nav button:hover{color:var(--red)}
+.nav .home{position:absolute;left:50%;translate:-50% 0;opacity:0;pointer-events:none;visibility:hidden;transition:opacity .25s}
+.nav .home .logo{width:118px}
+.nav .l{display:flex;gap:24px}
+.nav.solid{background:var(--paper);border-bottom:1px solid rgba(13,12,13,.35)}
+.nav.solid .home{opacity:1;pointer-events:auto;visibility:visible}
+
+/* the front page: the cut opens like an eyelid. Timing lives in shop.js */
+.sever{height:260vh;position:relative;background:var(--ink)}
+.stage{display:block;background:var(--ink);position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.eye{position:absolute;left:50%;top:50%;width:max(100vw,min(160vh,178vw));aspect-ratio:2204/1378;transform:translate(-50%,-46%)}
+.eye>img:first-child{width:100%;height:100%}
+.iris{position:absolute;left:50%;top:46.1%;width:36.84%;transform:translate(-50%,-50%)}
+.lid{position:absolute;left:14%;width:62%;height:44%;background:var(--ink);transform:scaleY(0)}
+.lid.u{top:8%;transform-origin:50% 0;border-radius:0 0 50% 50%/0 0 22% 22%}.lid.d{bottom:13%;transform-origin:50% 100%;border-radius:0 0 50% 50%/0 0 70% 70%}
+.eye.shut .lid{animation:lid .42s steps(1) 1}
+@keyframes lid{0%{transform:scaleY(.55)}20%{transform:scaleY(1)}55%{transform:scaleY(.4)}78%,100%{transform:scaleY(0)}}
+.cap .mael{position:absolute;left:-.1em;bottom:-.1em;font-size:1.35em;color:var(--paper);visibility:hidden}.cap.wild{background:none}.cap.wild .mael{visibility:visible}.cap.wild>span{visibility:hidden}
+.half{position:absolute;inset:0;overflow:hidden;background:var(--paper) url(img/paper.jpg) 50%/cover}
+.half picture{display:block;width:100%;height:100%;transform-origin:50% 50%}
+.half img{width:100%;height:100%;object-fit:cover;object-position:57% 50%}
+.cap{background:var(--ink);padding:.06em .18em .12em 0;position:absolute;left:var(--gut);bottom:calc(var(--over) + 24px);color:var(--paper);font-size:clamp(40px,6.4vw,104px);opacity:0;transform-origin:0 100%}
+
+.fib{position:absolute;inset:0;background:#f7f2ea;visibility:hidden}
+
+
+/* where two pages meet: one slanted cut, --cut is how much it climbs from left to right, and the lettering breaks across it and swaps colour.
+   --over is how far it climbs into the page above */
+:root{--vw:100vw;--w:calc(var(--vw) - 2*var(--gut));--over:calc(var(--w)*.076);--drop:calc(var(--w)*.1);--tall:.19;--cut:7vw}
+.item,.story,.end{position:relative;isolation:isolate}
+.item::before,.story::before,.end::before{content:"";position:absolute;z-index:-1;inset:calc(var(--cut)/-2) 0;background:var(--bg);clip-path:polygon(0 var(--cut),100% 0,100% 100%,0 100%);pointer-events:none}
+.story::before{background:var(--paper)}.end::before{bottom:0;background:var(--red)}
+.sever::after{content:"";position:absolute;inset:auto 0 calc(var(--cut)/-2);height:calc(var(--cut)/2 + 10vh);background:linear-gradient(transparent,var(--ink) 10vh);pointer-events:none}
+.look .mael{position:absolute;left:0;top:calc(-1*var(--over));width:var(--vw);height:calc(var(--w)*var(--tall));font-size:0;user-select:none}
+/* a clean cut: the top colour is whole, the bottom colour lies over it and is cut along the exact edge of the page */
+.look .mael::before,.look .mael::after{content:"";position:absolute;inset:0;background:var(--up);-webkit-mask:var(--name) var(--gut) 0/var(--w) 100% no-repeat;mask:var(--name) var(--gut) 0/var(--w) 100% no-repeat}
+.look .mael::after{background:var(--dn);clip-path:polygon(0 calc(var(--over) + var(--cut)/2),100% calc(var(--over) - var(--cut)/2),100% 110%,0 110%)}
+.gore .mael{--up:var(--red);--dn:var(--paper);--name:url(img/name-gore.webp)}.tribal .mael{--up:var(--ink);--dn:var(--paper);--name:url(img/name-tribal.webp)}
+
+/* products: a shirt you can see through */
+.item{--next:var(--over);--foot:calc(var(--next) + 32px);--size:clamp(400px,min(100vh - 112px - var(--w)*.176,42vw),540px);display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);scroll-margin-top:calc(var(--over) + 12px)}
+.gore{--bg:var(--red);--ar:.843}.tribal{--bg:var(--ink);--ar:.7725;--next:5vw}
+.look{position:relative;min-height:calc(var(--drop) + var(--size) + var(--foot));touch-action:pan-y;cursor:crosshair;-webkit-user-select:none;user-select:none}
+.shirt{position:absolute;left:53%;top:var(--drop);width:90%;height:calc(100% - var(--drop) - var(--foot));object-fit:contain;transform-origin:50% 100%;pointer-events:none}
+.look.full .mael,.look.full .shirt{visibility:hidden}
+.look.full{--whole:polygon(0 calc(var(--cut)*.63),100% 0,100% calc(100% - var(--next) - var(--cut)*.63),0 calc(100% - var(--next)))}.look.full .ray{top:calc(-1*var(--over))}.look.full .sleeve{bottom:calc(var(--foot) + 20px)}.look.full .print{left:54%;width:62%;height:auto;bottom:auto;top:calc((100% - var(--foot))/2 + 8px);translate:-50% -50%}
+.ray,.rim{position:absolute;inset:0;opacity:0;pointer-events:none}
+.rim{background:var(--ink)}.ray{background:var(--paper);overflow:hidden}
+.print{position:absolute;left:53%;bottom:var(--foot);height:calc(100% - var(--drop)*.6 - var(--foot));aspect-ratio:1848/1708;translate:-50% 0}
+.print img{width:100%;height:100%;max-width:none}
+.ray .sleeve{position:absolute;bottom:calc(var(--foot) - 24px);height:calc(100% - var(--foot) - 8px);width:auto;max-width:none}
+.ray .sleeve.l{left:21%;rotate:13deg}.ray .sleeve.r{right:15%;rotate:-13deg;scale:-1 1}
+.ray .logo{position:absolute;left:33%;top:42%;width:40%;color:var(--ink)}
+.views{position:absolute;left:var(--gut);bottom:var(--foot);z-index:3;display:flex;border:2px solid var(--paper);background:var(--paper);cursor:default}
+.views button{min-height:44px;min-width:64px;padding:0 14px;font-weight:600;font-size:15px}
+.views button:hover{color:var(--red)}.views [aria-pressed=true],.views [aria-pressed=true]:hover{background:var(--ink);color:var(--paper)}
+.look.full .views{border-color:var(--ink)}
+/* someone wearing it, cut off by the edges of the page */
+.worn{position:absolute;left:0;top:calc(var(--cut)/-2);bottom:calc(var(--cut)/-2);width:var(--vw);clip-path:polygon(0 var(--cut),100% 0,100% 100%,0 100%);pointer-events:none;visibility:hidden}
+.worn img{position:absolute;left:33.5%;top:calc(var(--cut)*.56);height:calc(100% - var(--cut)*.56);width:auto;max-width:none;translate:-50% 0}
+.gore .on .mael{--dn:var(--ink)}.tribal .on .mael{--dn:var(--red)}/* the shirt sinks into the black so the next headline stays readable */
+.tribal .worn::after{content:"";position:absolute;inset:auto 0 0;height:15vw;background:linear-gradient(transparent,var(--ink) 38%)}
+.look.on .worn{visibility:visible}.look.on .shirt{visibility:hidden}
+/* the page blinks to change view */
+.lids{position:fixed;inset:0;z-index:30;background:var(--ink);pointer-events:none;visibility:hidden}
+
+/* the details, set like a company form. Same top and bottom line as the shirt */
+.buy{position:relative;margin:var(--drop) var(--gut) var(--foot) 0;padding:24px;z-index:4;--on:var(--ink);--of:var(--paper);--thin:rgba(13,12,13,.24);--soft:#57514c;color:var(--on);background:var(--of)}
+.info{display:flex;flex-direction:column;height:100%}
+.head{display:flex;justify-content:space-between;align-items:center;padding-bottom:12px;border-bottom:2px solid var(--on);font-weight:600;font-size:15px}.head .logo{width:104px}
+.info h2{font-size:clamp(23px,2vw,31px);margin:20px 0 4px}
+.info dl{flex:1;display:grid;grid-template-rows:auto;grid-auto-rows:1fr}
+.info dl div{display:grid;grid-template-columns:84px 1fr;align-content:center;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--thin);font-size:clamp(15px,1vw,18px);line-height:1.35}
+.info dt{color:var(--soft)}.info dd{margin:0;font-weight:600}
+.info .cost dd{font-size:clamp(34px,3.2vw,52px);font-weight:700;color:var(--red);font-variant-numeric:tabular-nums}
+.sizes{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--on);padding:0;margin:20px 0 0}
+.sizes label+label{border-left:1px solid var(--on)}
+.sizes label{position:relative;isolation:isolate;display:grid;place-items:center;height:52px;font-weight:600;font-size:17px;cursor:pointer}
+.sizes input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.sizes label:hover{text-decoration:underline;text-underline-offset:4px}
+.sizes label::before{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:44px;height:44px;translate:-50% -50%;border-radius:50%;background:var(--on);visibility:hidden}
+.sizes label:has(:checked){color:var(--of);text-decoration:none}.sizes label:has(:checked)::before{visibility:visible}
+.sizes label:has(:focus-visible){outline:3px solid currentColor;outline-offset:-4px}
+.add,.go{display:block;width:100%;min-height:52px;margin-top:12px;background:var(--ink);color:#f4eee6;font-weight:600;font-size:17px;transition:background .15s}
+.add{background:var(--on);color:var(--of)}
+.add:hover,.go:hover{background:var(--red);color:var(--paper)}
+.note{margin-top:12px;font-size:15px}.note:empty{display:none}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:20px}
+
+/* the story */
+.story{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:end;gap:clamp(40px,5vw,88px) clamp(32px,5vw,88px);padding:0 var(--gut) calc(var(--w)*.1167 + 56px);scroll-margin-top:calc(4.4vw + 24px)}
+.story h2{--f:12.6vw;--mid:1.43vw;font-size:var(--f);line-height:.92;letter-spacing:-.05em;margin:calc(var(--mid) - var(--f)*.451) 0 0 -.04em}
+.no{position:relative;display:inline-block;padding-right:.05em;color:var(--paper)}
+.no::after{content:attr(data-t);position:absolute;left:0;top:0;color:var(--ink);--x:calc(var(--gut) - .04em);--y:calc(.451em - var(--mid));clip-path:polygon(calc(-1*var(--x)) calc(var(--y) + var(--cut)/2),calc(var(--vw) - var(--x)) calc(var(--y) - var(--cut)/2),calc(var(--vw) - var(--x)) 2em,calc(-1*var(--x)) 2em)}
+.no svg{position:absolute;z-index:1;left:-3%;top:4%;width:106%;height:104%;overflow:visible;pointer-events:none}
+.no path{fill:none;stroke:var(--red);stroke-width:9;stroke-linecap:round;stroke-linejoin:round;vector-effect:none}
+.story p{font-weight:600;letter-spacing:-.025em;text-wrap:balance}
+.story .why{font-size:2.65vw;line-height:1.14;padding-bottom:1.5vw}
+.story .clear{grid-column:1/-1;font-size:5.8vw;font-weight:700;font-stretch:112%;letter-spacing:-.045em;line-height:1;margin-left:-.04em}
+/* plain type printed in the same dots as the eye */
+.ink{display:inline-block;-webkit-mask:url(img/dots-fade.webp) 0 0/auto 100% repeat-x;mask:url(img/dots-fade.webp) 0 0/auto 100% repeat-x}
+.cap .ink{padding-bottom:.08em}
+/* the o is the iris */
+.o{position:relative;color:transparent}.o img{position:absolute;left:50%;top:.613em;width:.61em;max-width:none;translate:calc(-50% + var(--lx,0)*.02em) calc(-50% + var(--ly,0)*.035em)}
+.o.act img{animation:glance 1.9s steps(1) 1}
+@keyframes glance{0%{transform:translateX(-3%)}26%{transform:translateX(5%)}48%{transform:none}58%{transform:scaleY(.5)}62%{transform:scaleY(.06)}70%{transform:scaleY(.6)}75%{transform:none}84%{transform:scaleY(.06)}90%,100%{transform:none}}
+/* starts as dots, then you see clearly */
+.clear.wait{-webkit-mask:url(img/dots-1.webp) 0 0/160px;mask:url(img/dots-1.webp) 0 0/160px}
+.clear.act{animation:focus .9s steps(1) 1}
+@keyframes focus{0%{-webkit-mask-image:url(img/dots-1.webp);mask-image:url(img/dots-1.webp);-webkit-mask-size:160px;mask-size:160px}35%{-webkit-mask-image:url(img/dots-2.webp);mask-image:url(img/dots-2.webp);-webkit-mask-size:160px;mask-size:160px}65%{-webkit-mask-image:url(img/dots-3.webp);mask-image:url(img/dots-3.webp);-webkit-mask-size:160px;mask-size:160px}100%{-webkit-mask-image:none;mask-image:none}}
+
+/* close */
+.end{display:grid;gap:32px;padding:0 var(--gut) 24px;color:var(--paper)}
+.end .logo{position:relative;width:100%;margin-top:calc(var(--w)*-.11665);background:none;-webkit-mask:none;mask:none}
+.end .logo::before,.end .logo::after{content:"";position:absolute;inset:0;background:var(--red);-webkit-mask:url(img/logo.svg) center/contain no-repeat;mask:url(img/logo.svg) center/contain no-repeat}
+.end .logo::after{background:var(--paper);clip-path:polygon(calc(-1*var(--gut)) calc(50% + var(--cut)/2),calc(100% + var(--gut)) calc(50% - var(--cut)/2),calc(100% + var(--gut)) 110%,calc(-1*var(--gut)) 110%)}
+.sign{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 32px;padding-top:12px;border-top:1px solid rgba(219,212,203,.55)}
+.end .tag{font-weight:600;font-size:17px}
+.end nav{display:flex;gap:32px;font-weight:500;font-size:15px}
+.end nav a{display:flex;align-items:center;min-height:44px;text-decoration:none}.end nav a:hover{text-decoration:underline;text-underline-offset:4px}
+.end :focus-visible{outline-color:var(--paper)}
+
+/* depth: the dots in the lettering do the shading. A light shadow under the shirt, and the hole. Nothing else casts one */
+.item{--mx:0}
+.shirt{translate:calc(-50% + var(--mx)*-9px) 0;filter:drop-shadow(8px 12px 12px rgba(0,0,0,.3))}
+.deep{position:absolute;inset:0;pointer-events:none;filter:drop-shadow(12px 16px 13px rgba(0,0,0,.72))}.deep i{position:absolute;inset:0;background:#000}
+.print{translate:calc(-50% + var(--ax,0px)) var(--ay,0px)}.ray .sleeve,.ray .logo{translate:var(--ax,0px) var(--ay,0px)}
+.fibs{position:absolute;inset:0;filter:drop-shadow(0 0 26px #000)}
+.eye::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(13,12,13,.75) 12%,transparent 27%),radial-gradient(31% 44% at 47% 45%,transparent 58%,rgba(13,12,13,.42))}
+
+/* cartoon acting: held poses, never eased */
+.blink{position:absolute;background:var(--ink);border-radius:50%;transform:scaleY(0);transform-origin:50% 20%}
+.blink.one{left:28.4%;top:36.4%;width:22.6%;height:19%}.blink.two{left:56%;top:26.8%;width:10.6%;height:10.4%}
+.teeth{position:absolute;background:50%/100% 100% no-repeat;visibility:hidden}
+.teeth.a{left:26.73%;top:61.94%;width:25.43%;height:10.54%;background-image:url(img/teeth-a.webp)}.teeth.b{left:57.58%;top:49.65%;width:16.34%;height:8.31%;background-image:url(img/teeth-b.webp)}
+.act .blink{animation:wink .5s steps(1) .2s 2}.act .blink.two{animation-delay:.36s}
+.act .teeth{animation:chatter 1.1s steps(1) .5s 1}.act .teeth.b{animation-delay:.6s}
+@keyframes wink{0%{transform:scaleY(.6)}17%{transform:scaleY(1.05)}50%{transform:scaleY(.5)}67%,100%{transform:scaleY(0)}}
+@keyframes chatter{0%,16%,32%,48%,64%,80%{visibility:visible;transform:translateY(5%)}8%,24%,40%,56%,72%,88%{visibility:visible;transform:translateY(-4%)}96%,100%{visibility:hidden}}
+.act .sleeve{animation:wriggle .75s steps(1) 1}
+@keyframes wriggle{0%{transform:skewX(-3deg) scaleY(1.03)}16%{transform:skewX(3deg) scaleY(.98)}32%{transform:skewX(-2deg)}48%{transform:skewX(2deg)}64%{transform:skewX(-1deg)}80%,100%{transform:none}}
+.look.in .shirt{animation:land .67s steps(1) 1}
+.no.act path{stroke-dasharray:1;animation:scrawl .6s steps(7) 1 both}@keyframes scrawl{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes land{0%{transform:translateY(-46%) scale(.9,1.14)}12%{transform:translateY(-14%) scale(.92,1.12)}25%{transform:scale(1.14,.82)}37%{transform:translateY(-5%) scale(.95,1.07)}50%{transform:scale(1.05,.95)}62%{transform:scale(.98,1.02)}75%,100%{transform:none}}
+.sizes.act{animation:no .5s steps(1) 1}@keyframes no{0%,33%,66%{transform:translateX(-8px)}16%,50%{transform:translateX(8px)}83%,100%{transform:none}}
+#openbag.act{animation:pop .42s steps(1) 1}@keyframes pop{0%{transform:scale(1.35,.75)}20%{transform:scale(.85,1.3)}40%{transform:scale(1.12,.92)}60%,100%{transform:none}}
+.add:active,.go:active{transform:scale(1.02,.92)}
+
+/* bag */
+dialog{border:0;padding:0;margin:0 0 0 auto;width:min(480px,100%);max-width:none;height:100vh;height:100dvh;max-height:none;background:var(--paper);color:var(--ink);border-left:var(--line)}
+dialog::backdrop{background:rgba(13,12,13,.6)}
+dialog[open]{animation:in .35s cubic-bezier(.22,1,.36,1)}@keyframes in{from{transform:translateX(100%)}}
+.bag{display:flex;flex-direction:column;height:100%}
+.bag header{display:flex;justify-content:space-between;align-items:center;height:64px;padding:0 24px;border-bottom:var(--line)}
+.bag header h2{font-size:24px}.bag header button,.q button,.rm{min-width:44px;min-height:44px;font-weight:700}
+.bag ul{list-style:none;padding:0;overflow:auto;flex:1}
+.bag li{display:grid;grid-template-columns:96px 1fr auto;gap:4px 16px;padding:20px 24px;border-bottom:var(--line);align-items:center}
+.bag li img{grid-row:span 2}.bag li>b,.bag li .rm{justify-self:end;text-align:right}.bag li h3{font-size:20px}
+.q{display:flex;align-items:center;border:var(--line);width:max-content}.q span{min-width:28px;text-align:center;font-weight:700}
+.rm{text-decoration:underline;text-underline-offset:3px;font-size:15px}
+.empty{flex:1;padding:24px;font-size:20px}
+.bag footer{border-top:var(--line);padding:20px 24px 24px}.bag footer .row{font-size:24px}
+
+@media(max-width:860px){
+ :root{--over:calc(var(--w)*.21);--drop:calc(var(--w)*.27);--tall:.52;--cut:12vw}
+ .gore .mael{--name:url(img/name-gore-phone.webp)}.tribal .mael{--name:url(img/name-tribal-phone.webp)}
+ .nav{height:56px}.nav .l a+a{display:none}
+ .half img{object-position:50% 50%}
+ .cap .mael{white-space:normal;width:94vw;font-size:13.6vw;line-height:1.16;left:0}
+ .item{--foot:68px;display:block;padding-bottom:calc(var(--next) + 32px)}.tribal{--next:7vw}
+ .look{min-height:0;height:calc(var(--drop) + 94vw*var(--ar) + var(--foot))}
+ .shirt,.print{left:50%}.shirt{width:94%}
+ .ray .sleeve.l{left:14%}.ray .sleeve.r{right:14%}.ray .logo{left:30%}
+ .views{left:50%;bottom:12px;translate:-50% 0}
+ .worn{bottom:-48px}.tribal .worn::after{display:none}.tribal .on .views{border-color:var(--ink)}.worn img{left:51%;top:calc(var(--cut)*.42);height:calc(100% - var(--cut)*.42)}
+ .buy{margin:0 var(--gut);padding:20px}.info dl{grid-auto-rows:auto}.look.full{--whole:polygon(0 var(--cut),100% 0,100% 100%,0 100%)}.look.full .print{left:50%;width:92%}
+ .story{grid-template-columns:1fr;padding-bottom:calc(var(--w)*.1167 + 40px);scroll-margin-top:32px}.story h2{--f:20vw;--mid:.4vw}.story .why{padding:0;font-size:6.1vw;line-height:1.18}.story .clear{font-size:10.6vw}
+ .end{gap:24px}.end nav{width:100%;justify-content:space-between;gap:16px}
+}
+@media(max-width:860px){.shirt{filter:drop-shadow(5px 8px 8px rgba(0,0,0,.3))}.deep{filter:drop-shadow(7px 9px 7px rgba(0,0,0,.72))}}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}*{animation:none!important;transition:none!important}
+ .sever{height:auto}.stage{position:relative;height:200vh;overflow:hidden}
+ .half{inset:0 0 auto;height:50%}.half.b,.fibs{display:none}.eye{top:75%}.cap{opacity:1}
+}
