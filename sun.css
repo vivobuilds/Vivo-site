@@ -342,3 +342,6 @@ ul, ol { list-style: none; }
 .band-title .tag { color: var(--mute); }
 .band-r p { color: rgba(244,243,239,.72); }
 .band .btn.light { background: #F4F1EA; }
+
+/* Phones: keep "LIKE YOUR WORK" on one line */
+@media (max-width: 480px) { .hero:not(.hero-sm) .title { font-size: 11.2vw; } }
