@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Art Therapy Corp case study | Vivo Builds</title>
-  <meta name="claude:search" content="Case study page from Vivo Builds about redesigning the website of a tattoo and piercing studio. Black page with a ribbed-glass coral hero, desktop and phone screenshots, the studio's poster-inspired colours and type, build facts and a page-by-page gallery.">
+  <meta name="claude:search" content="Case study page from Vivo Builds about redesigning the website of a tattoo and piercing studio. Black page with the studio's new homepage rising in front of a Gold Edge sun, the studio's poster-inspired colours and type, build facts and a page-by-page gallery.">
   <meta name="description" content="How Vivo Builds redesigned the website for Art Therapy Corp, a tattoo and piercing studio in Osoyoos, B.C., without losing a single booking link, price or page.">
   <meta name="theme-color" content="#050505">
 
@@ -20,10 +20,8 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../home.css">
-  <link rel="stylesheet" href="../../motion.css">
-  <link rel="stylesheet" href="../../cs-skin.css?v=20261227b">
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../sun.css?v=5">
   <style>
     /* the client's own typefaces, used only in the brand board */
     @font-face { font-family: "Playfair Display"; src: url("fonts/playfair-italic.woff2") format("woff2"); font-weight: 400 900; font-style: italic; font-display: swap; }
@@ -33,12 +31,14 @@
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
+  <div class="progress" aria-hidden="true"></div>
+
   <header class="top">
-    <nav class="bar-nav" aria-label="Main">
+    <nav class="bar" aria-label="Main">
       <a href="../../" class="brand" aria-label="Vivo Builds home"><img src="../../logo-light.svg" alt="Vivo Builds" width="128" height="30"></a>
       <div class="links">
         <a href="../../#services">Services</a>
-        <a href="../">Work</a>
+        <a href="../" class="on">Work</a>
         <a href="../../#process">Process</a>
         <a href="../../#faq">FAQ</a>
       </div>
@@ -50,113 +50,88 @@
     </nav>
   </header>
 
-  <main id="main">
-    <!-- HERO -->
-    <section class="hero cs">
-      <div class="frame cs-frame">
-        <div class="cs-planet" aria-hidden="true"><div class="sky"></div><div class="orb"></div><div class="grain"></div></div>
-        <div class="reeds" aria-hidden="true"></div>
-        <div class="hero-copy">
-          <a class="back rv" href="../"><span aria-hidden="true">&larr;</span> All work</a>
-          <p class="eyebrow rv">Case study &middot; Website redesign</p>
-          <h1 class="rv">A site that looks like the studio</h1>
-          <p class="sub rv">Art Therapy Corp is a tattoo and piercing studio in Osoyoos, B.C., open since 2004. We gave their website the look of their own vintage posters, and kept every booking link, price and page they had.</p>
-          <div class="cta-row rv">
-            <!-- At launch: add <a class="btn" href="https://arttherapycorp.com">Visit the live site</a> here -->
-            <a class="btn arrow" href="#approach">How we did it <span class="dot"><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
-          </div>
-        </div>
-        <div class="cs-shot rv" aria-hidden="true">
-          <div class="d-desk"><div class="bar"><i></i><i></i><i></i><span>arttherapycorp.com</span></div><img src="img/home-desktop.webp" alt="" width="1600" height="1000"></div>
-          <div class="d-phone"><img src="img/home-mobile.webp" alt="" width="600" height="1200"></div>
-        </div>
+    <main id="main">
+    <!-- HERO: the new homepage rises in front of the sun -->
+    <section class="hero hero-cs">
+      <div class="sun" aria-hidden="true"><div class="sun-sky"></div><div class="sun-orb"></div><div class="grain"></div></div>
+      <div class="hero-in">
+        <a class="back rv" href="../"><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>All work</a>
+        <h1 class="title">
+          <span class="ln"><span class="lw"><em>a site that</em> LOOKS</span></span>
+          <span class="ln"><span class="lw">LIKE THE STUDIO</span></span>
+        </h1>
+        <p class="hero-sub rv">Art Therapy Corp is a tattoo and piercing studio in Osoyoos, B.C., open since 2004. We gave their website the look of their own vintage posters, and kept every booking link, price and page they had.</p>
+        <!-- At launch: add <div class="cta rv"><a class="btn" href="https://arttherapycorp.com">Visit the live site</a></div> here -->
       </div>
+      <div class="shot brk rv"><img src="img/home-desktop.webp" alt="The new Art Therapy Corp homepage" width="1600" height="1000"></div>
     </section>
 
-    <!-- FACTS -->
-    <section class="stats facts" aria-label="Project facts">
-      <dl class="wrap row">
-        <div class="rv"><dt>Client</dt><dd>Art Therapy Corp</dd></div>
-        <div class="rv"><dt>Industry</dt><dd>Tattoo and piercing</dd></div>
-        <div class="rv"><dt>What we did</dt><dd>Design and full rebuild</dd></div>
-        <div class="rv"><dt>Status</dt><dd>Launching soon</dd></div>
-      </dl>
+    <section aria-label="Project facts">
+      <div class="wrap"><dl class="facts">
+        <div><dt>Client</dt><dd>Art Therapy Corp</dd></div>
+        <div><dt>Industry</dt><dd>Tattoo and piercing</dd></div>
+        <div><dt>What we did</dt><dd>Design and full rebuild</dd></div>
+        <div><dt>Status</dt><dd>Launching soon</dd></div>
+      </dl></div>
     </section>
 
     <!-- BEFORE -->
-    <section class="band">
-      <div class="wrap split">
-        <div class="sticky">
-          <p class="eyebrow rv">The starting point</p>
-          <h2 class="rv">Great studio <span>A site that didn't keep up</span></h2>
-          <figure class="before rv">
-            <div class="d-desk"><div class="bar"><i></i><i></i><i></i><span>arttherapycorp.com</span></div><img src="img/old-home-desktop.webp" alt="The old Art Therapy Corp homepage: a black and white photo with Sacred Arts, Healing Arts in large white type, under a plain white header with a shop cart" width="1400" height="701" loading="lazy"></div>
-            <figcaption><span class="ph-tag">Before</span> The old Squarespace homepage.</figcaption>
-          </figure>
+    <section class="sec">
+      <div class="wrap">
+        <div class="cs-head"><h2 class="h2 rv">A great studio with a site that didn't keep up</h2></div>
+        <div class="split">
+          <figure class="rv"><img src="img/old-home-desktop.webp" alt="The old Art Therapy Corp homepage: a black and white photo with Sacred Arts, Healing Arts in large white type, under a plain white header with a shop cart" width="1400" height="701" loading="lazy"><figcaption class="cap"><b>Before.</b> The old Squarespace homepage.</figcaption></figure>
+          <ul class="list">
+            <li class="rv"><h3>Prices that didn't match</h3><p>The piercing prices on the site were different from the ones on their booking page.</p></li>
+            <li class="rv"><h3>An out of date lineup</h3><p>Artists who had moved on were still listed, and guest spots were still labelled for last summer.</p></li>
+            <li class="rv"><h3>Leftovers from the template</h3><p>An online shop cart that was always empty, and a look that didn't match the art the studio is known for.</p></li>
+          </ul>
         </div>
-        <ul class="probs">
-          <li class="rv"><h3>Prices that didn't match</h3><p>The piercing prices on the site were different from the ones on their booking page.</p></li>
-          <li class="rv"><h3>An out of date lineup</h3><p>Artists who had moved on were still listed, and guest spots were still labelled for last summer.</p></li>
-          <li class="rv"><h3>Leftovers from the template</h3><p>An online shop cart that was always empty, and a look that didn't match the art the studio is known for.</p></li>
-        </ul>
       </div>
     </section>
 
     <!-- GOALS -->
-    <section class="band tight">
+    <section class="sec">
       <div class="wrap">
-        <p class="eyebrow rv">The goals</p>
-        <h2 class="rv">Three things the new site had to do</h2>
-        <ol class="steps goals">
-          <li class="rv"><span class="when">Feel</span><h3>Feel like walking in</h3><p>Look and feel like the studio itself: vintage, warm and a bit strange, like the posters on their walls.</p></li>
-          <li class="rv"><span class="when">Keep</span><h3>Lose nothing</h3><p>Keep every page, price, aftercare guide and booking link, and keep the old web addresses working.</p></li>
-          <li class="rv"><span class="when">Book</span><h3>Book in one tap</h3><p>Make booking easy to find from every page, on any phone.</p></li>
-        </ol>
+        <div class="cs-head"><h2 class="h2 rv">Three things the new site had to do</h2></div>
+        <ul class="steps">
+          <li class="card rv"><h3>Feel like walking in</h3><p>Look and feel like the studio itself: vintage, warm and a bit strange, like the posters on their walls.</p></li>
+          <li class="card rv"><h3>Lose nothing</h3><p>Keep every page, price, aftercare guide and booking link, and keep the old web addresses working.</p></li>
+          <li class="card rv"><h3>Book in one tap</h3><p>Make booking easy to find from every page, on any phone.</p></li>
+        </ul>
       </div>
     </section>
 
     <!-- APPROACH -->
-    <section class="band" id="approach">
+    <section class="sec" id="approach">
       <div class="wrap">
-        <p class="eyebrow rv">The approach</p>
-        <h2 class="rv">Built from their own posters</h2>
-        <p class="body rv">The studio already had a look: the pop-up posters they hand out. Aged paper, wine red ink, a dramatic serif and tall condensed capitals. We turned that into a full design system, then filled the whole site with photos from the studio's own seasonal photo shoot. No stock photos.</p>
-
-        <div class="bento board">
-          <article class="tile big type rv">
-            <div class="poster">
-              <p class="spec-1">Where ink meets soul</p>
-              <p class="spec-2">Sacred arts &middot; Healing arts</p>
-            </div>
-            <div class="tile-txt">
-              <h3>Type with a voice</h3>
-              <p>Playfair Display italic for feeling, Anton capitals for punch, DM Sans for easy reading.</p>
-            </div>
-          </article>
-          <article class="tile rv">
-            <div class="swatches">
-              <div style="background:#EFE6D3;color:#3A0F14">Paper<span>#EFE6D3</span></div>
-              <div style="background:#F7F1E4;color:#3A0F14">Ivory<span>#F7F1E4</span></div>
-              <div style="background:#3A0F14;color:#F7F1E4">Wine<span>#3A0F14</span></div>
-              <div style="background:#9C1A2D;color:#F7F1E4">Crimson<span>#9C1A2D</span></div>
-            </div>
-            <h3>Four colours</h3>
-            <p>All taken straight from the posters.</p>
-          </article>
+        <div class="cs-head"><h2 class="h2 rv">Built from their own posters</h2>
+        <p class="lede rv">The studio already had a look: the pop-up posters they hand out. Aged paper, wine red ink, a dramatic serif and tall condensed capitals. We turned that into a full design system, then filled the whole site with photos from the studio's own seasonal photo shoot. No stock photos.</p></div>
+        <div class="board rv">
+          <div class="poster"><p class="spec-1">Where ink meets soul</p><p class="spec-2">Sacred arts &middot; Healing arts</p></div>
+          <div class="swatches">
+            <div style="background:#EFE6D3;color:#3A0F14">Paper<span>#EFE6D3</span></div>
+            <div style="background:#F7F1E4;color:#3A0F14">Ivory<span>#F7F1E4</span></div>
+            <div style="background:#3A0F14;color:#F7F1E4">Wine<span>#3A0F14</span></div>
+            <div style="background:#9C1A2D;color:#F7F1E4">Crimson<span>#9C1A2D</span></div>
+          </div>
         </div>
-
-        <ul class="checks">
-          <li class="rv"><h3>Every link carried over</h3><p>We read all seven old pages line by line and checked every booking, Instagram, Facebook and WhatsApp link against the new site.</p></li>
-          <li class="rv"><h3>Same web addresses</h3><p>About, Tattoos, Piercings, Contact and both aftercare pages kept their addresses, so old links and Google results still work.</p></li>
-          <li class="rv"><h3>Prices fixed at the source</h3><p>The piercing price list now matches the booking page, grouped by ear, face and body with quick filter tabs.</p></li>
-          <li class="rv"><h3>Booking on every page</h3><p>A Book menu in the header and footer takes clients straight to the studio's booking page, on desktop and phone.</p></li>
+        <div class="notes rv">
+          <p><b>Type with a voice.</b> Playfair Display italic for feeling, Anton capitals for punch, DM Sans for easy reading.</p>
+          <p><b>Four colours.</b> All taken straight from the posters.</p>
+        </div>
+        <ul class="list two">
+            <li class="rv"><h3>Every link carried over</h3><p>We read all seven old pages line by line and checked every booking, Instagram, Facebook and WhatsApp link against the new site.</p></li>
+            <li class="rv"><h3>Same web addresses</h3><p>About, Tattoos, Piercings, Contact and both aftercare pages kept their addresses, so old links and Google results still work.</p></li>
+            <li class="rv"><h3>Prices fixed at the source</h3><p>The piercing price list now matches the booking page, grouped by ear, face and body with quick filter tabs.</p></li>
+            <li class="rv"><h3>Booking on every page</h3><p>A Book menu in the header and footer takes clients straight to the studio's booking page, on desktop and phone.</p></li>
         </ul>
       </div>
     </section>
 
     <!-- NUMBERS (facts about the build, not results) -->
-    <section class="stats" aria-label="The build in numbers">
-      <div class="wrap row">
+    <section class="sec" aria-label="The build in numbers">
+      <div class="wrap nums">
         <div class="rv"><b>8</b><span>pages, rebuilt from scratch</span></div>
         <div class="rv"><b>100%</b><span>of the old booking links kept</span></div>
         <div class="rv"><b>0</b><span>stock photos</span></div>
@@ -165,27 +140,14 @@
     </section>
 
     <!-- SCREENS -->
-    <section class="band">
+    <section class="sec">
       <div class="wrap">
-        <p class="eyebrow rv">The result</p>
-        <h2 class="rv">Page by page</h2>
+        <div class="cs-head"><h2 class="h2 rv">Page by page</h2></div>
         <div class="gallery">
-          <figure class="wide rv">
-            <div class="d-desk"><div class="bar"><i></i><i></i><i></i><span>arttherapycorp.com</span></div><img src="img/home-desktop-2.webp" alt="Art Therapy Corp homepage with studio details and a scrolling Sacred Arts, Healing Arts banner" width="1400" height="875" loading="lazy"></div>
-            <figcaption><b>Homepage.</b> Address, hours, phone and socials up front, with the studio's "Sacred Arts, Healing Arts" line as a moving banner.</figcaption>
-          </figure>
-          <figure class="rv">
-            <div class="d-desk"><div class="bar"><i></i><i></i><i></i><span>/tattoos</span></div><img src="img/tattoos-desktop.webp" alt="Tattoos page with a black and white photo of a tattoo artist at work" width="1400" height="875" loading="lazy"></div>
-            <figcaption><b>Tattoos.</b> Styles, artists and how to book each one.</figcaption>
-          </figure>
-          <figure class="rv">
-            <div class="d-desk"><div class="bar"><i></i><i></i><i></i><span>/piercings</span></div><img src="img/piercings-desktop.webp" alt="Piercings page price list with filter tabs for ear, face, body and below the belt" width="1400" height="875" loading="lazy"></div>
-            <figcaption><b>Piercings.</b> The full price list, with filter tabs.</figcaption>
-          </figure>
-          <figure class="wide rv">
-            <div class="d-desk"><div class="bar"><i></i><i></i><i></i><span>/about</span></div><img src="img/about-desktop.webp" alt="About page headline reading Welcome to Art Therapy Corp beside an arched photo" width="1400" height="875" loading="lazy"></div>
-            <figcaption><b>About.</b> The studio's story since 2004, told with photos from their own shoot.</figcaption>
-          </figure>
+          <figure class="wide rv"><div class="brk"><img src="img/home-desktop-2.webp" alt="Art Therapy Corp homepage with studio details and a scrolling Sacred Arts, Healing Arts banner" width="1400" height="875" loading="lazy"></div><figcaption class="cap"><b>Homepage.</b> Address, hours, phone and socials up front, with the studio's "Sacred Arts, Healing Arts" line as a moving banner.</figcaption></figure>
+          <figure class="rv"><div class="brk"><img src="img/tattoos-desktop.webp" alt="Tattoos page with a black and white photo of a tattoo artist at work" width="1400" height="875" loading="lazy"></div><figcaption class="cap"><b>Tattoos.</b> Styles, artists and how to book each one.</figcaption></figure>
+          <figure class="rv"><div class="brk"><img src="img/piercings-desktop.webp" alt="Piercings page price list with filter tabs for ear, face, body and below the belt" width="1400" height="875" loading="lazy"></div><figcaption class="cap"><b>Piercings.</b> The full price list, with filter tabs.</figcaption></figure>
+          <figure class="wide rv"><div class="brk"><img src="img/about-desktop.webp" alt="About page headline reading Welcome to Art Therapy Corp beside an arched photo" width="1400" height="875" loading="lazy"></div><figcaption class="cap"><b>About.</b> The studio's story since 2004, told with photos from their own shoot.</figcaption></figure>
         </div>
       </div>
     </section>
@@ -193,27 +155,27 @@
     <!-- At launch + 30 days: add a results section with real numbers (bookings, calls, phone visits) -->
 
     <!-- FINAL CTA -->
-    <section class="final">
+    <section class="final final-sm">
+      <div class="sun set" aria-hidden="true"><div class="sun-sky"></div><div class="sun-orb"></div><div class="grain"></div></div>
       <div class="wrap final-in">
-        <h2 class="rv">Want a site that looks <span>like your work?</span></h2>
-        <p class="body rv">Landscaper, builder or tattoo studio, we start with what's already yours. Book a free 30 minute call, then try us free for 30 days.</p>
-        <a class="btn arrow rv" href="https://calendly.com/builtbyvivo/30min" target="_blank" rel="noopener">Book a free call <span class="dot"><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+        <h2 class="title t2"><span class="ln"><span class="lw"><em>want a site that</em> LOOKS</span></span><span class="ln"><span class="lw">LIKE YOUR WORK?</span></span></h2>
+        <p class="hero-sub rv">Landscaper, builder or tattoo studio, we start with what's already yours. Book a free 30 minute call, then try us free for 30 days.</p>
+        <div class="cta rv"><a class="btn big" href="https://calendly.com/builtbyvivo/30min" target="_blank" rel="noopener"><span>Book a free call</span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
       </div>
     </section>
   </main>
 
   <footer class="foot">
-    <div class="wrap foot-in">
-      <img src="../../logo-light.svg" alt="Vivo Builds" width="128" height="30" loading="lazy">
-      <ul>
-        <li><a href="mailto:builtbyvivo@gmail.com">builtbyvivo@gmail.com</a></li>
-        <li><a href="https://www.instagram.com/vivobuilds/" target="_blank" rel="noopener">Instagram @vivobuilds</a></li>
-      </ul>
-      <p>&copy; <span id="year">2026</span> Vivo Builds</p>
+    <div class="wrap">
+      <a class="mail" href="mailto:builtbyvivo@gmail.com">builtbyvivo<span>@gmail.com</span></a>
+      <div class="foot-row">
+        <img src="../../logo-light.svg" alt="Vivo Builds" width="110" height="26" loading="lazy">
+        <a href="https://www.instagram.com/vivobuilds/" target="_blank" rel="noopener">Instagram @vivobuilds</a>
+        <p>&copy; <span id="year">2026</span> Vivo Builds</p>
+      </div>
     </div>
   </footer>
 
-  <script src="../../home.js" defer></script>
-  <script src="../../motion.js" defer></script>
+  <script src="../../sun.js?v=3" defer></script>
 </body>
 </html>
