@@ -1,4 +1,4 @@
-// Vivo Builds, "Sunrise" motion. Everything here is progressive: without JS or with reduced motion the page is complete.
+// Without JS or with reduced motion the page is complete.
 (function () {
   var d = document, html = d.documentElement;
   var yr = d.getElementById('year'); if (yr) yr.textContent = new Date().getFullYear();
@@ -6,10 +6,7 @@
   var all = function (s, r) { return Array.prototype.slice.call((r || d).querySelectorAll(s)); };
   var top = d.querySelector('.top');
 
-  if (!motion) {
-    addEventListener('scroll', function () { top.classList.toggle('scrolled', scrollY > 40); }, { passive: true });
-    return;
-  }
+  if (!motion) return;
 
   // ---- stagger the headline lines
   all('.title').forEach(function (t) { all('.lw', t).forEach(function (w, i) { w.style.setProperty('--i', i); }); });
@@ -17,7 +14,7 @@
   // ---- reveal on scroll
   all('.rv').forEach(function (e) {
     var sibs = all(':scope > .rv', e.parentNode);
-    e.style.setProperty('--d', (Math.min(Math.max(sibs.indexOf(e), 0), 5) * 0.08).toFixed(2) + 's');
+    e.style.setProperty('--d', (Math.min(Math.max(sibs.indexOf(e), 0), 5) * 0.05).toFixed(2) + 's');
   });
   var io = new IntersectionObserver(function (es) {
     es.forEach(function (en) {
@@ -30,13 +27,12 @@
   // hero plays on load, after the sun starts rising
   setTimeout(function () {
     var h = d.querySelector('.hero .title'); if (h) h.classList.add('in');
-    all('.hero .rv').forEach(function (e, i) { e.style.setProperty('--d', (0.9 + i * 0.12).toFixed(2) + 's'); e.classList.add('in'); });
+    all('.hero .rv').forEach(function (e, i) { e.style.setProperty('--d', (0.3 + i * 0.05).toFixed(2) + 's'); e.classList.add('in'); });
   }, 60);
 
   // ---- one scroll loop for everything tied to position
   var heroSun = d.querySelector('.hero .sun'), finalSun = d.querySelector('.final .sun'), final = d.querySelector('.final');
   var reel = d.querySelector('[data-reel]'), track = reel && reel.querySelector('.reel-track'), bar = reel && reel.querySelector('.reel-bar span');
-  var prog = d.querySelector('.progress');
   var idxLinks = all('.links a:not([aria-current])'), secs = ['services', 'work', 'process', 'faq'].map(function (id) { return d.getElementById(id); });
   var wide = matchMedia('(min-width: 960px)');
   var lastY = scrollY, ticking = false, vh = innerHeight, reelDist = 0;
@@ -53,10 +49,7 @@
   function frame() {
     ticking = false;
     var y = scrollY, dy = y - lastY; lastY = y;
-    top.classList.toggle('scrolled', y > 40);
     if (dy > 4 && y > 500) top.classList.add('hide'); else if (dy < -4 || y < 200) top.classList.remove('hide');
-    var max = d.documentElement.scrollHeight - vh;
-    if (prog) prog.style.transform = 'scaleX(' + (max > 0 ? y / max : 0).toFixed(4) + ')';
 
     // hero sun sinks and grows a little as you leave the hero
     if (heroSun && y < vh * 1.2) heroSun.style.translate = '-50% ' + (y * 0.35).toFixed(1) + 'px';
