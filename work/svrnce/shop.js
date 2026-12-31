@@ -3,11 +3,10 @@
 const CHECKOUT_URL = "";            // paste your store's checkout or cart link here when it exists
 const SIZES = ["S", "M", "L", "XL"]; // placeholder until sizes are confirmed with the printer
 const SHIRTS = [
-  {id:"gore", name:"GORE", kind:"Black tee", price:35, spec:{Colour:"Black", Fit:"Boxy", Print:"Eyes and teeth, front chest"}, art:`<div class="print"><img src="img/gore-art.webp" alt="" width="1848" height="1708"><i class="blink one"></i><i class="blink two"></i><i class="teeth a"></i><i class="teeth b"></i></div>`, flat:"img/gore.webp"},
-  {id:"tribal", name:"TRIBAL", kind:"White long sleeve", price:55, spec:{Colour:"White", Fit:"Boxy", Print:"Chest logo, tribal sleeves"}, art:`<img class="sleeve l" src="img/sleeve.webp" alt=""><img class="sleeve r" src="img/sleeve.webp" alt=""><span class="logo"></span>`, flat:"img/tribal.webp"}
+  {id:"gore", name:"GORE", kind:"Black tee", price:35, spec:{Colour:"Black", Fit:"Boxy", Print:"Eyes and teeth, front chest"}, art:`<div class="print"><img src="img/gore-art.webp" alt="" width="1848" height="1708"><i class="blink one"></i><i class="blink two"></i><i class="teeth a"></i><i class="teeth b"></i></div>`, flat:"img/gore.webp", worn:"img/gore-worn.webp"},
+  {id:"tribal", name:"TRIBAL", kind:"White long sleeve", price:55, spec:{Colour:"White", Fit:"Boxy", Print:"Chest logo, tribal sleeves"}, art:`<img class="sleeve l" src="img/sleeve.webp" alt=""><img class="sleeve r" src="img/sleeve.webp" alt=""><span class="logo"></span>`, flat:"img/tribal.webp", worn:"img/tribal-worn.webp"}
 ];
-// Add worn:"img/your-photo.webp" to a shirt and it gets a "Worn" view.
-// Off until there are real photos of the shirts being worn.
+// Add worn:"img/your-photo.webp" to a shirt and it gets a "Worn" view
 // ---------------------------------------
 const wide = () => document.documentElement.style.setProperty("--vw", document.documentElement.clientWidth + "px");
 const $ = id => document.getElementById(id), KEY = "svrnce-bag";
