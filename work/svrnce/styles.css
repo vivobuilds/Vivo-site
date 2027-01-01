@@ -77,11 +77,11 @@ button{cursor:pointer;background:none;border:0;padding:0;border-radius:0}
 .views{position:absolute;left:var(--gut);bottom:var(--foot);z-index:3;display:flex;border:2px solid var(--paper);background:var(--paper);cursor:default}
 .views button{min-height:44px;min-width:64px;padding:0 14px;font-weight:600;font-size:15px}
 .views button:hover{color:var(--red)}.views [aria-pressed=true],.views [aria-pressed=true]:hover{background:var(--ink);color:var(--paper)}
-.look.full .views{border-color:var(--ink)}
+.look.full .views{border-color:var(--ink)}.tribal .views{bottom:calc(var(--foot) - 28px)}
 /* someone wearing it, cut off by the edges of the page */
 .worn{position:absolute;left:0;top:calc(var(--cut)/-2);bottom:calc(var(--cut)/-2);width:var(--vw);clip-path:polygon(0 var(--cut),100% 0,100% 100%,0 100%);pointer-events:none;visibility:hidden}
 .worn img{position:absolute;left:33.5%;top:calc(var(--cut)*.56);height:calc(100% - var(--cut)*.56);width:auto;max-width:none;translate:-50% 0}
-.tribal .worn img{left:37%}
+.tribal .worn img{left:37%}.tribal .on .mael{z-index:2}
 .gore .on .mael{--dn:var(--ink)}.tribal .on .mael{--dn:var(--red)}/* the shirt sinks into the black so the next headline stays readable */
 .tribal .worn::after{content:"";position:absolute;inset:auto 0 0;height:15vw;background:linear-gradient(transparent,var(--ink) 38%)}
 .look.on .worn{visibility:visible}.look.on .shirt{visibility:hidden}
@@ -112,18 +112,22 @@ button{cursor:pointer;background:none;border:0;padding:0;border-radius:0}
 .row{display:flex;justify-content:space-between;align-items:baseline;gap:20px}
 
 /* the reel: silent, and cut along the same slants as the pages above and below it */
-.reel{--bg:var(--red);position:relative;isolation:isolate;min-height:clamp(54vw,100vh,60vw);scroll-margin-top:calc(var(--cut)/2)}
+.reel{--bg:var(--red);--card:calc(var(--vw)/2.7 - var(--gut));position:relative;isolation:isolate;min-height:clamp(54vw,100vh,60vw);scroll-margin-top:calc(var(--cut)/2)}
 .reel::before{content:"";position:absolute;z-index:-1;inset:calc(var(--cut)/-2) 0;background:var(--bg);clip-path:polygon(0 var(--cut),100% 0,100% 100%,0 100%);pointer-events:none}
-.film{position:absolute;left:0;top:calc(var(--cut)/-2);bottom:calc(var(--cut)/-2);width:var(--vw);clip-path:polygon(0 var(--cut),100% 0,100% 100%,0 100%);pointer-events:none}
-.film video{position:absolute;right:var(--gut);top:0;width:calc(var(--w)*.37);height:100%;object-fit:cover;background:var(--ink)}
-.by{position:absolute;left:var(--gut);top:calc(var(--cut)*.5 + 2.5vw);color:var(--paper)}
-.by h2{font-size:6.7vw;line-height:1.9;margin:-.1em 0 0 .3em}
-.by h2 span{position:relative;display:inline-block}.by h2 i{display:block;line-height:inherit;color:var(--ink)}.by h2 b{position:absolute;left:50%;top:50%;translate:-50% -54%;font-size:1.62em;letter-spacing:-.05em}
-.by .views{position:static;translate:none;width:max-content;margin-top:24px;color:var(--ink)}
+.film{position:absolute;left:0;top:calc(var(--cut)/-2);bottom:calc(var(--cut)/-2);width:var(--vw);pointer-events:none}
+.film video{position:absolute;right:calc(var(--gut) + var(--card)*.13);top:12%;width:calc(var(--card)*.74);height:73%;object-fit:cover;background:var(--ink)}
+/* the sleeve art grows out from behind both sides of the reel */
+.film i{position:absolute;top:5%;height:87%;aspect-ratio:1110/5367;background:var(--ink);-webkit-mask:url(img/sleeve.webp) center/100% 100%;mask:url(img/sleeve.webp) center/100% 100%}
+.film i:first-child{right:calc(var(--gut) + var(--card)*.7)}.film i:nth-child(2){right:var(--gut);transform:scaleX(-1)}
+.by{position:absolute;left:var(--gut);top:calc(var(--cut)/2);bottom:4vw;display:flex;flex-direction:column;justify-content:center;gap:24px;color:var(--paper)}
+.by h2{--f:8.3vw;font-size:var(--f);line-height:1.74;margin:0 0 0 -.05em}
+.by h2 span{position:relative;display:inline-block}.by h2 i{display:block;line-height:inherit;color:var(--ink)}.by h2 b{position:absolute;left:0;top:50%;translate:0 -54%;font-size:1.93em;letter-spacing:-.05em}
+.by h2 i{translate:.1em 0}.by h2 span:first-child i{translate:.75em 0}
+.by .views{position:static;translate:none;width:max-content;color:var(--ink)}
 .by .views a{display:flex;align-items:center;min-height:44px;padding:0 16px;font-weight:600;font-size:15px;text-decoration:none;background:var(--ink);color:var(--paper)}.by .views a:hover{background:var(--paper);color:var(--red)}
 
 /* the story */
-.story{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:end;gap:clamp(40px,5vw,88px) clamp(32px,5vw,88px);padding:0 var(--gut) calc(var(--w)*.1167 + 56px);scroll-margin-top:calc(4.4vw + 24px)}
+.story{display:grid;grid-template-columns:calc(var(--vw)*1.7/2.7 - var(--gut)) minmax(0,1fr);align-items:end;gap:clamp(40px,5vw,88px) 0;padding:0 var(--gut) calc(var(--w)*.1167 + 56px);scroll-margin-top:calc(4.4vw + 24px)}
 .story h2{--f:12.6vw;--mid:1.43vw;font-size:var(--f);line-height:.92;letter-spacing:-.05em;margin:calc(var(--mid) - var(--f)*.451) 0 0 -.04em}
 .no{position:relative;display:inline-block;padding-right:.05em;color:var(--paper)}
 .no::after{content:attr(data-t);position:absolute;left:0;top:0;color:var(--ink);--x:calc(var(--gut) - .04em);--y:calc(.451em - var(--mid));clip-path:polygon(calc(-1*var(--x)) calc(var(--y) + var(--cut)/2),calc(var(--vw) - var(--x)) calc(var(--y) - var(--cut)/2),calc(var(--vw) - var(--x)) 2em,calc(-1*var(--x)) 2em)}
@@ -206,11 +210,12 @@ dialog[open]{animation:in .35s cubic-bezier(.22,1,.36,1)}@keyframes in{from{tran
  .look{min-height:0;height:calc(var(--drop) + 94vw*var(--ar) + var(--foot))}
  .shirt,.print{left:50%}.shirt{width:94%}
  .ray .sleeve.l{left:14%}.ray .sleeve.r{right:14%}.ray .logo{left:30%}
- .views{left:50%;bottom:12px;translate:-50% 0}
- .worn{bottom:-48px}.tribal .worn::after{display:none}.tribal .on .views{border-color:var(--ink)}.worn img{left:51%;top:calc(var(--cut)*.42);height:calc(100% - var(--cut)*.42)}.tribal .worn img{left:auto;right:0;translate:18.2% 0}
+ .views,.tribal .views{left:50%;bottom:12px;translate:-50% 0}
+ .worn{bottom:-48px}.tribal .worn::after{display:none}.tribal .on .views{border-color:var(--ink)}.worn img{left:51%;top:calc(var(--cut)*.42);height:calc(100% - var(--cut)*.42)}.tribal .worn img{left:50%;top:calc(var(--cut)*.42 + 9vw);height:calc(100% - var(--cut)*.42 - 9vw);translate:-50% 0}
  .buy{margin:0 var(--gut);padding:20px}.info dl{grid-auto-rows:auto}.look.full{--whole:polygon(0 var(--cut),100% 0,100% 100%,0 100%)}.look.full .print{left:50%;width:92%}
- .reel{min-height:0;padding-bottom:calc(var(--cut)*.5 + 20vw)}.film{position:relative;bottom:auto;height:calc(177vw)}.film video{right:0;width:100%}
- .by{position:static;padding:0 var(--gut)}.by h2{font-size:11.4vw;margin-top:.1em}.by .views{margin-top:12px}
+ .reel{min-height:0;padding-bottom:calc(var(--cut)*.5 + 20vw)}.film{--u:min(1vw,.6vh);position:relative;bottom:auto;height:calc(var(--u)*155)}.film video{right:auto;left:calc(50% - var(--u)*35);top:calc(var(--u)*24);width:calc(var(--u)*70);height:calc(var(--u)*120)}
+ .film i{top:calc(var(--u)*14);height:calc(var(--u)*139)}.film i:first-child{right:calc(50% + var(--u)*19)}.film i:nth-child(2){right:calc(50% - var(--u)*47.7)}
+ .by{position:static;padding:0 var(--gut);gap:16px}.by h2{--f:13.2vw}.by h2 i{translate:-.02em 0}
  .story{grid-template-columns:1fr;padding-bottom:calc(var(--w)*.1167 + 40px);scroll-margin-top:32px}.story h2{--f:20vw;--mid:.4vw}.story .why{padding:0;font-size:6.1vw;line-height:1.18}.story .clear{font-size:10.6vw}
  .end{gap:24px}.end nav{width:100%;justify-content:space-between;gap:16px}
 }
