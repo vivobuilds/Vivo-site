@@ -4,7 +4,7 @@ const CHECKOUT_URL = "";            // paste your store's checkout or cart link 
 const SIZES = ["S", "M", "L", "XL"]; // placeholder until sizes are confirmed with the printer
 const SHIRTS = [
   {id:"gore", name:"GORE", kind:"Black tee", price:35, spec:{Colour:"Black", Fit:"Boxy", Print:"Eyes and teeth, front chest"}, art:`<div class="print"><img src="img/gore-art.webp" alt="" width="1848" height="1708"><i class="blink one"></i><i class="blink two"></i><i class="teeth a"></i><i class="teeth b"></i></div>`, flat:"img/gore.webp", worn:"img/gore-worn.webp"},
-  {id:"tribal", name:"TRIBAL", kind:"White long sleeve", price:55, spec:{Colour:"White", Fit:"Boxy", Print:"Chest logo, tribal sleeves"}, art:`<img class="sleeve l" src="img/sleeve.webp" alt=""><img class="sleeve r" src="img/sleeve.webp" alt=""><span class="logo"></span>`, flat:"img/tribal.webp", worn:"img/tribal-worn.webp"}
+  {id:"tribal", name:"TRIBAL", kind:"White long sleeve", price:55, spec:{Colour:"White", Fit:"Boxy", Print:"Chest logo, tribal sleeves"}, art:`<img class="sleeve l" src="img/sleeve.webp" alt=""><img class="sleeve r" src="img/sleeve.webp" alt=""><span class="logo"></span>`, flat:"img/tribal.webp", worn:"img/tribal-worn.webp", wornSize:[1833, 2210]}
 ];
 // Add worn:"img/your-photo.webp" to a shirt and it gets a "Worn" view
 // ---------------------------------------
@@ -15,7 +15,7 @@ $("shop").innerHTML = SHIRTS.map(s => `<section class="item ${s.id}" id="${s.id}
     <b class="mael" aria-hidden="true" data-n="${s.name}">${s.name}</b>
     <img class="shirt" src="${s.flat}" alt="${s.name} ${s.kind.toLowerCase()}, front" draggable="false">
     <div class="rim"></div><div class="ray" aria-hidden="true">${s.art}<div class="deep"><i></i></div></div>
-    ${s.worn ? `<div class="worn"><img src="${s.worn}" alt="${s.name} ${s.kind.toLowerCase()}, worn" width="1493" height="2000" draggable="false"></div>` : ""}
+    ${s.worn ? `<div class="worn"><img src="${s.worn}" alt="${s.name} ${s.kind.toLowerCase()}, worn" width="${(s.wornSize || [1493, 2000])[0]}" height="${(s.wornSize || [1493, 2000])[1]}" draggable="false"></div>` : ""}
     <div class="views" role="group" aria-label="${s.name} views">${["Flat", ...(s.worn ? ["Worn"] : []), "Print"].map((v, i) => `<button type="button" data-v="${v}" aria-pressed="${!i}">${v}</button>`).join("")}</div>
   </div>
   <div class="buy">
@@ -143,6 +143,12 @@ if (!still) {
   seen(".look", .55, el => { act(el, "in"); el.show(); });
   $("shop").addEventListener("submit", e => { const f = e.target; if (!f.querySelector("input:checked")) act(f.querySelector(".sizes")); else act($("count").parentElement); });
 }
+// ---- the reel plays by itself while it is on screen, unless it has been paused ----
+const film = $("film"), filmb = $("filmb"); let held = still;
+const roll = on => { if (on) film.play().catch(() => {}); else film.pause(); };
+["play", "pause"].forEach(n => film.addEventListener(n, () => { filmb.textContent = n === "play" ? "Pause" : "Play"; }));
+new IntersectionObserver(([e]) => { if (!held) roll(e.isIntersecting); }, {threshold:.15}).observe(film);
+filmb.onclick = () => { held = !film.paused; roll(film.paused); };
 // ---- the page blinks, and when it opens the shirt has changed ----
 const lids = document.body.appendChild(Object.assign(document.createElement("div"), {className:"lids"})); let winking = false;
 const wink = change => {

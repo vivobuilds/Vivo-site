@@ -81,6 +81,7 @@ button{cursor:pointer;background:none;border:0;padding:0;border-radius:0}
 /* someone wearing it, cut off by the edges of the page */
 .worn{position:absolute;left:0;top:calc(var(--cut)/-2);bottom:calc(var(--cut)/-2);width:var(--vw);clip-path:polygon(0 var(--cut),100% 0,100% 100%,0 100%);pointer-events:none;visibility:hidden}
 .worn img{position:absolute;left:33.5%;top:calc(var(--cut)*.56);height:calc(100% - var(--cut)*.56);width:auto;max-width:none;translate:-50% 0}
+.tribal .worn img{left:37%}
 .gore .on .mael{--dn:var(--ink)}.tribal .on .mael{--dn:var(--red)}/* the shirt sinks into the black so the next headline stays readable */
 .tribal .worn::after{content:"";position:absolute;inset:auto 0 0;height:15vw;background:linear-gradient(transparent,var(--ink) 38%)}
 .look.on .worn{visibility:visible}.look.on .shirt{visibility:hidden}
@@ -109,6 +110,17 @@ button{cursor:pointer;background:none;border:0;padding:0;border-radius:0}
 .add:hover,.go:hover{background:var(--red);color:var(--paper)}
 .note{margin-top:12px;font-size:15px}.note:empty{display:none}
 .row{display:flex;justify-content:space-between;align-items:baseline;gap:20px}
+
+/* the reel: silent, and cut along the same slants as the pages above and below it */
+.reel{--bg:var(--red);position:relative;isolation:isolate;min-height:clamp(54vw,100vh,60vw);scroll-margin-top:calc(var(--cut)/2)}
+.reel::before{content:"";position:absolute;z-index:-1;inset:calc(var(--cut)/-2) 0;background:var(--bg);clip-path:polygon(0 var(--cut),100% 0,100% 100%,0 100%);pointer-events:none}
+.film{position:absolute;left:0;top:calc(var(--cut)/-2);bottom:calc(var(--cut)/-2);width:var(--vw);clip-path:polygon(0 var(--cut),100% 0,100% 100%,0 100%);pointer-events:none}
+.film video{position:absolute;right:var(--gut);top:0;width:calc(var(--w)*.37);height:100%;object-fit:cover;background:var(--ink)}
+.by{position:absolute;left:var(--gut);top:calc(var(--cut)*.5 + 2.5vw);color:var(--paper)}
+.by h2{font-size:6.7vw;line-height:1.9;margin:-.1em 0 0 .3em}
+.by h2 span{position:relative;display:inline-block}.by h2 i{display:block;line-height:inherit;color:var(--ink)}.by h2 b{position:absolute;left:50%;top:50%;translate:-50% -54%;font-size:1.62em;letter-spacing:-.05em}
+.by .views{position:static;translate:none;width:max-content;margin-top:24px;color:var(--ink)}
+.by .views a{display:flex;align-items:center;min-height:44px;padding:0 16px;font-weight:600;font-size:15px;text-decoration:none;background:var(--ink);color:var(--paper)}.by .views a:hover{background:var(--paper);color:var(--red)}
 
 /* the story */
 .story{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:end;gap:clamp(40px,5vw,88px) clamp(32px,5vw,88px);padding:0 var(--gut) calc(var(--w)*.1167 + 56px);scroll-margin-top:calc(4.4vw + 24px)}
@@ -195,8 +207,10 @@ dialog[open]{animation:in .35s cubic-bezier(.22,1,.36,1)}@keyframes in{from{tran
  .shirt,.print{left:50%}.shirt{width:94%}
  .ray .sleeve.l{left:14%}.ray .sleeve.r{right:14%}.ray .logo{left:30%}
  .views{left:50%;bottom:12px;translate:-50% 0}
- .worn{bottom:-48px}.tribal .worn::after{display:none}.tribal .on .views{border-color:var(--ink)}.worn img{left:51%;top:calc(var(--cut)*.42);height:calc(100% - var(--cut)*.42)}
+ .worn{bottom:-48px}.tribal .worn::after{display:none}.tribal .on .views{border-color:var(--ink)}.worn img{left:51%;top:calc(var(--cut)*.42);height:calc(100% - var(--cut)*.42)}.tribal .worn img{left:auto;right:0;translate:18.2% 0}
  .buy{margin:0 var(--gut);padding:20px}.info dl{grid-auto-rows:auto}.look.full{--whole:polygon(0 var(--cut),100% 0,100% 100%,0 100%)}.look.full .print{left:50%;width:92%}
+ .reel{min-height:0;padding-bottom:calc(var(--cut)*.5 + 20vw)}.film{position:relative;bottom:auto;height:calc(177vw)}.film video{right:0;width:100%}
+ .by{position:static;padding:0 var(--gut)}.by h2{font-size:11.4vw;margin-top:.1em}.by .views{margin-top:12px}
  .story{grid-template-columns:1fr;padding-bottom:calc(var(--w)*.1167 + 40px);scroll-margin-top:32px}.story h2{--f:20vw;--mid:.4vw}.story .why{padding:0;font-size:6.1vw;line-height:1.18}.story .clear{font-size:10.6vw}
  .end{gap:24px}.end nav{width:100%;justify-content:space-between;gap:16px}
 }
